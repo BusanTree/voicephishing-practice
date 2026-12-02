@@ -1,0 +1,10 @@
+{
+  "name": "연습 전화 - 보이스피싱 미리 겪어보기",
+  "short_name": "연습 전화",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F4F6",
+  "theme_color": "#F4F4F6",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

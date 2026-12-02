@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차 샘플 · 방향 3가지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCDCD8;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#111;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;border:0;background:none;color:inherit}
+.board{padding:40px 40px 80px;min-width:1860px}
+.intro{font-size:15px;color:#444;max-width:820px;line-height:1.6;margin-bottom:36px}
+.intro b{color:#111}
+.dir{margin-bottom:56px}
+.dir h2{font-size:17px;font-weight:700;margin-bottom:4px}
+.dir h2 span{color:#777;font-weight:500;margin-left:10px;font-size:14px}
+.dir .row{display:flex;gap:22px;margin-top:14px}
+.cell{width:340px;flex:none}
+.cell small{display:block;font-size:12.5px;color:#666;margin-top:8px}
+.s{width:340px;height:736px;position:relative;overflow:hidden;background:#fff;outline:1px solid rgba(0,0,0,.12)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:12.5px;font-weight:600;flex:none}
+.col{display:flex;flex-direction:column;height:100%}
+
+/* ===== A. One UI native ===== */
+.A{background:#F4F4F6;color:#000;font-family:'Pretendard Variable',sans-serif}
+.A .ttl{height:250px;display:flex;align-items:flex-end;padding:0 26px 24px;font-size:34px;font-weight:600;letter-spacing:-.5px}
+.A .grp{margin:0 12px;background:#fff;border-radius:24px;overflow:hidden}
+.A .it{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;font-size:18px;border-bottom:1px solid #EFEFF2}
+.A .it:last-child{border-bottom:0}
+.A .it span{color:#3E7BFA;font-size:16px;font-weight:500}
+.A .tg{width:46px;height:26px;border-radius:13px;background:#3E7BFA;position:relative}
+.A .tg:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.A .note{padding:16px 26px;font-size:15px;color:#777;line-height:1.55}
+.A .bbar{margin-top:auto;display:flex;border-top:1px solid #E4E4E8;background:#F4F4F6}
+.A .bbar button{flex:1;height:60px;font-size:17px;font-weight:600}
+.A .bbar button+button{border-left:1px solid #E4E4E8}
+.A .hdr{display:flex;align-items:center;justify-content:space-between;padding:26px 22px 10px}
+.A .hdr b{font-size:26px;font-weight:600}
+.A .hdr i{font-style:normal;color:#555;font-size:22px;letter-spacing:6px}
+.A .gl{font-size:14px;color:#888;font-weight:600;padding:16px 26px 8px}
+.A .cl{display:flex;align-items:center;gap:14px;padding:11px 20px}
+.A .av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#fff;flex:none}
+.A .cl .m{flex:1;min-width:0}
+.A .cl b{display:block;font-size:18px;font-weight:600}
+.A .cl b.miss{color:#E0362C}
+.A .cl span{display:flex;align-items:center;gap:5px;font-size:14.5px;color:#888;margin-top:2px}
+.A .cl em{font-style:normal;font-size:14px;color:#999}
+.A .tabs{margin-top:auto;display:flex;background:#F4F4F6;border-top:1px solid #E6E6EA;height:62px}
+.A .tabs button{flex:1;font-size:15px;font-weight:600;color:#999}
+.A .tabs button.on{color:#000}
+.A.call{background:#1C1C1E;color:#fff}
+.A.call .nm{text-align:center;margin-top:46px;font-size:26px;font-weight:500}
+.A.call .nb{text-align:center;color:#9A9AA0;font-size:15px;margin-top:6px}
+.A .cap{flex:1;padding:22px 16px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.A .bub{max-width:82%;background:#2C2C2E;border-radius:20px;padding:11px 15px;font-size:17px;line-height:1.5}
+.A .bub.me{align-self:flex-end;background:#0A63E8}
+.A .bub.old{opacity:.5}
+.A .live{font-size:12.5px;color:#8E8E93;text-align:center;margin-bottom:2px}
+.A .ans{background:#fff;color:#000;border-radius:26px 26px 0 0;padding:18px 0 6px}
+.A .ans h4{font-size:15px;color:#888;font-weight:600;padding:0 24px 6px}
+.A .ans button{display:block;width:100%;text-align:left;padding:15px 24px;font-size:18px;font-weight:500;border-top:1px solid #EFEFF2}
+.A .ans .hg{color:#E0362C;font-weight:600;text-align:center}
+.A.bank{background:#fff}
+.A.bank .bk{padding:20px 24px;opacity:.35}
+.A.bank .bk b{font-size:28px;display:block;margin-top:40px;font-weight:700}
+.A.bank .bk p{font-size:17px;color:#555;margin-top:8px}
+.A .dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.A .dlg{position:absolute;left:14px;right:14px;bottom:24px;background:#fff;border-radius:26px;padding:26px 24px 8px}
+.A .dlg b{font-size:21px;font-weight:700;display:block;line-height:1.35}
+.A .dlg p{font-size:16.5px;color:#444;line-height:1.55;margin-top:10px}
+.A .dlg .bt{display:flex;margin-top:14px}
+.A .dlg .bt button{flex:1;height:52px;font-size:17px;font-weight:600;color:#3E7BFA}
+.A .dlg .bt button.r{color:#E0362C}
+.A.det .top{display:flex;justify-content:space-between;padding:14px 18px;font-size:22px;color:#333}
+.A.det .big{width:84px;height:84px;font-size:32px;margin:6px auto 0}
+.A.det h3{text-align:center;font-size:24px;font-weight:600;margin-top:12px}
+.A.det .nn{text-align:center;color:#888;font-size:15px;margin-top:4px}
+.A .rec{margin:20px 12px 0;background:#fff;border-radius:24px;padding:16px 18px}
+.A .rec .rh{display:flex;justify-content:space-between;font-size:15px;color:#666;font-weight:600}
+.A .wave{display:flex;align-items:center;gap:2px;height:46px;margin-top:10px;position:relative}
+.A .wave i{flex:1;background:#C9C9CF;border-radius:1px}
+.A .wave i.r{background:#E0362C}
+.A .tr{margin-top:12px}
+.A .tr div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:9px 0;border-top:1px solid #F0F0F2;font-size:15.5px;line-height:1.5}
+.A .tr time{color:#999;font-variant-numeric:tabular-nums}
+.A .tr .hit time{color:#E0362C;font-weight:700}
+.A .tr .hit span{color:#000}
+.A .tr .hit span u{text-decoration:none;background:linear-gradient(transparent 62%,#FFD3D0 62%)}
+.A .tr .why{display:block;color:#E0362C;font-size:14px;font-weight:600;margin-top:2px}
+
+/* ===== B. Editorial ===== */
+.B{background:#fff;color:#111}
+.B .ser{font-family:'Noto Serif KR',serif}
+.B .lbl{font-size:12.5px;font-weight:700;letter-spacing:.14em}
+.B .p1{padding:44px 26px 0}
+.B .p1 h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:42px;line-height:1.22;letter-spacing:-1.5px;margin-top:18px}
+.B .p1 p{font-family:'Noto Serif KR',serif;font-size:18.5px;line-height:1.7;margin-top:22px;color:#333}
+.B .rule{border-top:1px solid #111;margin:0 26px}
+.B .fs{display:flex;justify-content:space-between;align-items:baseline;padding:16px 26px;font-size:16px}
+.B .fs span{display:flex;gap:16px;align-items:baseline}
+.B .fs span i{font-style:normal;font-weight:700;color:#999}
+.B .fs span i.on{color:#111;border-bottom:2px solid #111}
+.B .blk{margin-top:auto;height:64px;background:#111;color:#fff;font-size:18px;font-weight:600;width:100%}
+.B .dh{padding:30px 26px 14px;border-bottom:2px solid #111}
+.B .dh .ser{font-size:30px;font-weight:900;letter-spacing:-1px;margin-top:6px;line-height:1.25}
+.B .sch{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:15px 26px;border-bottom:1px solid #DDD}
+.B .sch time{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:4px}
+.B .sch b{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;display:block;line-height:1.35}
+.B .sch span{font-size:14.5px;color:#666;display:block;margin-top:3px;line-height:1.4}
+.B .sch.done b{color:#999;text-decoration:line-through;text-decoration-thickness:1px}
+.B .sch.done time{color:#C21}
+.B .tabs{margin-top:auto;display:flex;border-top:1px solid #111;height:58px}
+.B .tabs button{flex:1;font-size:15px;font-weight:600;color:#999}
+.B .tabs button.on{color:#111}
+.B .cb{background:#111;color:#fff;display:flex;justify-content:space-between;padding:12px 22px;font-size:14px;font-weight:600}
+.B .cb em{font-style:normal;color:#F55}
+.B .scr{flex:1;padding:22px 26px 0;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.B .scr div small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#888;margin-bottom:4px}
+.B .scr div p{font-family:'Noto Serif KR',serif;font-size:21px;line-height:1.6}
+.B .scr .old p{color:#AAA;font-size:17px}
+.B .chs{margin-top:20px;border-top:2px solid #111}
+.B .chs button{display:flex;gap:14px;width:100%;text-align:left;padding:15px 26px;border-bottom:1px solid #DDD;font-size:18px;font-weight:600;line-height:1.4}
+.B .chs button i{font-style:normal;font-family:'Noto Serif KR',serif;font-weight:900;color:#999}
+.B .hang{height:62px;background:#D21E1E;color:#fff;font-size:18px;font-weight:700;width:100%}
+.B .st{padding:40px 26px 0}
+.B .st h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:44px;line-height:1.2;letter-spacing:-1.5px;margin-top:20px}
+.B .st h2 em{font-style:normal;color:#D21E1E}
+.B .st p{font-family:'Noto Serif KR',serif;font-size:18.5px;line-height:1.7;margin-top:22px;color:#333}
+.B .st .q{margin-top:22px;border-left:3px solid #111;padding-left:14px;font-family:'Noto Serif KR',serif;font-size:16px;color:#555;line-height:1.6}
+.B .txt{height:52px;font-size:16px;color:#777;text-decoration:underline;width:100%}
+.B .rv{padding:30px 26px 0}
+.B .rv h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:30px;line-height:1.3;letter-spacing:-1px;margin-top:10px}
+.B .rv .lede{font-family:'Noto Serif KR',serif;font-size:17px;line-height:1.7;color:#444;margin-top:12px}
+.B .ql{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:14px 0;border-top:1px solid #DDD}
+.B .ql time{font-size:14px;font-weight:700;color:#999;font-variant-numeric:tabular-nums;padding-top:3px}
+.B .ql p{font-family:'Noto Serif KR',serif;font-size:17px;line-height:1.6}
+.B .ql p u{text-decoration:underline wavy #D21E1E;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.B .ql .mg{display:block;font-family:'Pretendard Variable';font-size:14px;color:#D21E1E;font-weight:700;margin-top:6px}
+.B .ql.hit time{color:#D21E1E}
+
+/* ===== C. Night / audio ===== */
+.C{background:#0D0D0D;color:#F2F2F2}
+.C .p1{padding:120px 28px 0}
+.C .p1 h1{font-size:60px;font-weight:800;line-height:1.1;letter-spacing:-2.5px}
+.C .p1 p{font-size:19px;line-height:1.6;color:#9A9A9A;margin-top:24px}
+.C .slide{margin:auto 22px 40px;height:76px;border-radius:38px;background:#1E1E1E;position:relative;display:flex;align-items:center;justify-content:center;font-size:17px;color:#8A8A8A;font-weight:600}
+.C .slide i{position:absolute;left:6px;top:6px;width:64px;height:64px;border-radius:50%;background:#30D158;display:flex;align-items:center;justify-content:center}
+.C .slide svg{width:28px;height:28px;fill:#0D0D0D}
+.C .hd{padding:40px 24px 18px}
+.C .hd b{font-size:30px;font-weight:800;letter-spacing:-1px;display:block}
+.C .hd span{font-size:15px;color:#7C7C7C;display:block;margin-top:4px}
+.C .nr{padding:16px 24px;border-top:1px solid #222}
+.C .nr .n{font-size:29px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.C .nr .d{font-size:15px;color:#7C7C7C;margin-top:4px;display:flex;gap:8px}
+.C .nr .d em{font-style:normal;color:#FF453A;font-weight:700}
+.C .nr.done .n{color:#555}
+.C .nr.done .d em{color:#30D158}
+.C .tm{text-align:center;margin-top:40px}
+.C .tm b{font-size:21px;font-weight:600;display:block}
+.C .tm span{font-size:15px;color:#7C7C7C;font-variant-numeric:tabular-nums}
+.C .lw{display:flex;gap:3px;justify-content:center;align-items:center;height:40px;margin-top:20px}
+.C .lw i{width:4px;border-radius:2px;background:#4A4A4A}
+.C .big{flex:1;padding:0 26px;display:flex;flex-direction:column;justify-content:center}
+.C .big small{font-size:14px;color:#7C7C7C;font-weight:600}
+.C .big p{font-size:27px;font-weight:700;line-height:1.42;letter-spacing:-.6px;margin-top:6px}
+.C .opts{padding:0 18px;display:flex;flex-direction:column;gap:8px}
+.C .opts button{height:64px;border-radius:16px;border:1.5px solid #2E2E2E;font-size:18px;font-weight:600;text-align:left;padding:0 20px}
+.C .end{width:76px;height:76px;border-radius:50%;background:#FF453A;display:flex;align-items:center;justify-content:center;margin:22px auto 30px}
+.C .end svg{width:32px;height:32px;fill:#fff;transform:rotate(135deg)}
+.C .stp{padding:110px 28px 0}
+.C .stp .amt{font-size:22px;color:#7C7C7C;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.C .stp h2{font-size:64px;font-weight:800;letter-spacing:-2.5px;color:#FF453A;line-height:1.05;margin-top:14px}
+.C .stp p{font-size:19px;line-height:1.6;color:#BDBDBD;margin-top:22px}
+.C .wbtn{margin:auto 22px 14px;height:64px;border-radius:16px;background:#F2F2F2;color:#0D0D0D;font-size:18px;font-weight:700}
+.C .gbtn{margin:0 22px 30px;height:50px;font-size:16px;color:#7C7C7C}
+.C .rvh{padding:40px 24px 0}
+.C .rvh small{font-size:14px;color:#7C7C7C;font-weight:600}
+.C .rvh b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.25;margin-top:6px}
+.C .scrub{margin:28px 24px 0;position:relative}
+.C .scrub .bars{display:flex;align-items:center;gap:2px;height:56px}
+.C .scrub .bars i{flex:1;background:#3A3A3A;border-radius:1px}
+.C .scrub .mk{position:absolute;top:-10px;bottom:-18px;width:2px;background:#FF453A}
+.C .scrub .mk b{position:absolute;bottom:-4px;left:-9px;width:20px;height:20px;border-radius:50%;background:#FF453A;color:#0D0D0D;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.C .scrub .ax{display:flex;justify-content:space-between;font-size:12.5px;color:#666;margin-top:26px;font-variant-numeric:tabular-nums}
+.C .focus{margin:26px 24px 0;padding-top:18px;border-top:1px solid #222}
+.C .focus time{color:#FF453A;font-weight:700;font-size:15px}
+.C .focus p{font-size:22px;font-weight:600;line-height:1.5;margin-top:6px}
+.C .focus span{display:block;font-size:16px;color:#9A9A9A;line-height:1.55;margin-top:10px}
+.C .ml{margin:22px 24px 0}
+.C .ml div{display:flex;gap:14px;padding:12px 0;border-top:1px solid #1C1C1C;font-size:16px;color:#BDBDBD}
+.C .ml div time{color:#666;font-variant-numeric:tabular-nums;width:40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+<symbol id="miss" viewBox="0 0 16 16"><path d="M3 4l5 5 3-3M11 6v3h-3" fill="none" stroke="#E0362C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="out" viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="#3EA864" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div class="board">
+  <p class="intro"><b>3차 샘플.</b> 구조를 먼저 바꿨어요. 홈은 '앞으로 걸려올 전화 목록', 복기는 '통화 녹음 다시 듣기'예요. 같은 구조를 세 가지 모습으로 그렸고, 줄마다 첫 화면 · 홈 · 통화 중 · 송금 직전 · 복기 순서예요. 지난번에 있던 파란 버튼, 회색 아이콘 상자, 연분홍 경고 상자, 번호 동그라미, 설명 많은 문구는 다 뺐어요.</p>
+
+  <!-- ================= A ================= -->
+  <div class="dir">
+    <h2>A. 휴대폰 기본 앱처럼 <span>갤럭시 전화 앱·통화 자막·은행 경고창 문법을 그대로 따름. '디자인한 티'가 가장 적음</span></h2>
+    <div class="row">
+      <div class="cell"><div class="s A"><div class="col">
+        <div class="sb"><span>15:10</span><span>87%</span></div>
+        <div class="ttl">연습 전화</div>
+        <div class="grp">
+          <div class="it">글씨 크기<span>크게</span></div>
+          <div class="it">대사 읽어주기<div class="tg"></div></div>
+          <div class="it">부를 이름<span>김순자</span></div>
+        </div>
+        <p class="note">이 앱은 연습용 사기 전화를 겁니다. 실제로 전화가 걸리거나 돈이 나가지 않습니다.</p>
+        <div class="bbar"><button>나중에</button><button>시작</button></div>
+      </div></div><small>첫 화면: 설정 화면 문법. 소개 문구는 두 줄뿐</small></div>
+
+      <div class="cell"><div class="s A" style="background:#fff"><div class="col">
+        <div class="sb"><span>15:12</span><span>87%</span></div>
+        <div class="hdr"><b>받을 전화</b><i>⋮</i></div>
+        <div class="gl">오늘</div>
+        <div class="cl"><div class="av" style="background:#6F8FAF">주</div><div class="m"><b class="miss">주민센터라는 사람</b><span><svg width="14" height="14"><use href="#miss"/></svg>02-2148-XXXX</span></div><em>15:12</em></div>
+        <div class="cl"><div class="av" style="background:#B08A5A">카</div><div class="m"><b class="miss">카드 배송원</b><span><svg width="14" height="14"><use href="#miss"/></svg>1588-XXXX</span></div><em>13:40</em></div>
+        <div class="cl"><div class="av" style="background:#7A7A7A">1</div><div class="m"><b class="miss">112</b><span><svg width="14" height="14"><use href="#miss"/></svg>휴대전화</span></div><em>09:20</em></div>
+        <div class="gl">어제</div>
+        <div class="cl"><div class="av" style="background:#5E9C76">아</div><div class="m"><b>아들</b><span><svg width="14" height="14"><use href="#out"/></svg>끊음 · 0분 48초</span></div><em>어제</em></div>
+        <div class="cl"><div class="av" style="background:#8D7BB5">법</div><div class="m"><b>법원 등기 담당</b><span><svg width="14" height="14"><use href="#out"/></svg>끊음 · 1분 12초</span></div><em>어제</em></div>
+        <div class="cl"><div class="av" style="background:#A06A6A">대</div><div class="m"><b class="miss">카드사 대출 상담</b><span><svg width="14" height="14"><use href="#miss"/></svg>1577-XXXX</span></div><em>어제</em></div>
+        <div class="tabs"><button class="on">받을 전화</button><button>기억할 것</button><button>설정</button></div>
+      </div></div><small>홈: 부재중 전화 목록. 빨간 이름 = 아직 안 받은 연습</small></div>
+
+      <div class="cell"><div class="s A call"><div class="col">
+        <div class="sb" style="color:#fff"><span>15:13</span><span>87%</span></div>
+        <div class="nm">주민센터라는 사람</div>
+        <div class="nb">02-2148-XXXX · 00:34</div>
+        <div class="cap">
+          <div class="live">통화 자막 · 연습 중</div>
+          <div class="bub old">아무래도 명의가 도용된 것 같아요.</div>
+          <div class="bub">신용정보원에 바로 신고하셔야 해요. 번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요.</div>
+        </div>
+        <div class="ans"><h4>대답하기</h4>
+          <button>불러주신 번호로 걸어볼게요</button>
+          <button>주민센터 번호를 알려주세요</button>
+          <button>끊고 주민센터에 직접 갈게요</button>
+          <button class="hg">전화 끊기</button>
+        </div>
+      </div></div><small>통화 중: 갤럭시 '통화 자막' 말풍선 + 기본 선택 목록</small></div>
+
+      <div class="cell"><div class="s A bank"><div class="col">
+        <div class="sb"><span>15:21</span><span>86%</span></div>
+        <div class="bk"><div style="font-size:16px;font-weight:600">연습은행</div><b>이*수 님에게<br>30,000,000원</b><p>받는 분에게 표시: 자산검수</p></div>
+        <div class="dim"></div>
+        <div class="dlg"><b>지금 누군가와 통화하면서 보내고 계신가요?</b><p>'자산검수'나 '안전계좌'로 돈을 옮기라는 기관은 없습니다. 통화 중인 사람이 시킨 송금이라면 멈추세요.</p><div class="bt"><button class="r">송금 멈추기</button><button>보내기</button></div></div>
+      </div></div><small>송금 직전: 실제 은행 앱 경고창 형식</small></div>
+
+      <div class="cell"><div class="s A det"><div class="col">
+        <div class="sb"><span>15:24</span><span>86%</span></div>
+        <div class="top"><span>‹</span><span>⋮</span></div>
+        <div class="av big" style="background:#6F8FAF">주</div>
+        <h3>주민센터라는 사람</h3>
+        <div class="nn">02-2148-XXXX · <span style="white-space:nowrap">02-0123-4567</span></div>
+        <div class="rec">
+          <div class="rh"><span>통화 녹음 2건 · 4분 10초</span><span style="color:#E0362C">끊을 수 있던 곳 3</span></div>
+          <div class="wave" id="wa"></div>
+          <div class="tr">
+            <div class="hit"><time>00:30</time><span><u>번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요.</u><em class="why" style="font-style:normal">상대가 알려준 번호. 걸면 같은 조직으로 연결</em></span></div>
+            <div><time>00:41</time><span>불러주신 번호로 걸어볼게요</span></div>
+            <div class="hit"><time>02:52</time><span><u>가족분께도 말씀하시면 안 됩니다.</u><em class="why" style="font-style:normal">이 말이 나오면 사기</em></span></div>
+          </div>
+        </div>
+      </div></div><small>복기: 통화 상세 + 녹음 파형. 빨간 막대가 끊을 수 있던 지점</small></div>
+    </div>
+  </div>
+
+  <!-- ================= B ================= -->
+  <div class="dir">
+    <h2>B. 신문 활자처럼 <span>흰 종이, 검은 명조, 빨강은 위험할 때만. 읽는 맛이 있고 점잖음</span></h2>
+    <div class="row">
+      <div class="cell"><div class="s B"><div class="col">
+        <div class="sb"><span>15:10</span><span>87%</span></div>
+        <div class="p1"><div class="lbl">연습 전화</div><h1>오늘 오후,<br>사기 전화가<br>걸려옵니다.</h1><p>연습입니다. 진짜 돈이나 전화는 나가지 않습니다. 받아보시고, 이상하면 끊으세요.</p></div>
+        <div style="margin-top:36px" class="rule"></div>
+        <div class="fs">글씨 크기<span><i>가</i><i class="on" style="font-size:20px">가</i><i style="font-size:24px">가</i></span></div>
+        <div class="rule"></div>
+        <button class="blk">알겠습니다</button>
+      </div></div><small>첫 화면</small></div>
+
+      <div class="cell"><div class="s B"><div class="col">
+        <div class="sb"><span>15:12</span><span>87%</span></div>
+        <div class="dh"><div class="lbl" style="color:#888">12월 2일 수요일</div><div class="ser">걸려올 전화 10통</div></div>
+        <div class="sch"><time>15:12</time><div><b>주민센터라는 전화</b><span>누가 신분증을 들고 왔었다고 합니다</span></div></div>
+        <div class="sch"><time>15:40</time><div><b>카드 배송원</b><span>신청하지 않은 카드가 왔답니다</span></div></div>
+        <div class="sch"><time>16:05</time><div><b>화면에 112가 뜨는 전화</b><span>번호가 진짜처럼 보입니다</span></div></div>
+        <div class="sch done"><time>끊음</time><div><b>아들 목소리</b><span>0분 48초 만에 끊었습니다</span></div></div>
+        <div class="sch"><time>17:30</time><div><b>정보 유출 보상 대출</b><span>내 소득까지 알고 있습니다</span></div></div>
+        <div class="tabs"><button class="on">오늘</button><button>기억할 것</button><button>설정</button></div>
+      </div></div><small>홈: 편성표처럼 시간순 목록</small></div>
+
+      <div class="cell"><div class="s B"><div class="col">
+        <div class="sb"><span>15:13</span><span>87%</span></div>
+        <div class="cb"><span><em>●</em> 통화 중 00:34</span><span>주민센터라는 사람</span></div>
+        <div class="scr">
+          <div class="old"><small>상대</small><p>아무래도 명의가 도용된 것 같아요.</p></div>
+          <div><small>상대</small><p>신용정보원에 바로 신고하셔야 해요. 번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요.</p></div>
+        </div>
+        <div class="chs">
+          <button><i>1</i>불러주신 번호로 걸어볼게요</button>
+          <button><i>2</i>주민센터 번호를 알려주세요</button>
+          <button><i>3</i>끊고 주민센터에 직접 갈게요</button>
+        </div>
+        <button class="hang">끊기</button>
+      </div></div><small>통화 중: 대본처럼 읽히는 자막</small></div>
+
+      <div class="cell"><div class="s B"><div class="col">
+        <div class="sb"><span>15:21</span><span>86%</span></div>
+        <div class="st"><div class="lbl" style="color:#D21E1E">송금 직전</div><h2><em>3,000만 원</em>이<br>사기범에게<br>갑니다.</h2><p>검찰도, 금감원도 돈을 보내라고 하지 않습니다.</p><div class="q">"검수 계좌로 보내 두시면 수사 끝나고 그대로 돌려드립니다."</div></div>
+        <div style="margin-top:auto"></div>
+        <button class="blk" style="margin-top:0">보내지 않겠습니다</button>
+        <button class="txt">그래도 보내기</button>
+      </div></div><small>송금 직전: 사기범이 한 말을 그대로 인용</small></div>
+
+      <div class="cell"><div class="s B"><div class="col">
+        <div class="sb"><span>15:24</span><span>86%</span></div>
+        <div class="rv"><div class="lbl" style="color:#888">통화 복기</div><h2>번호를 불러준 순간,<br>이미 끝난 통화였습니다</h2><p class="lede">두 통의 전화, 4분 10초. 끊을 수 있던 곳이 세 번 있었습니다.</p></div>
+        <div style="padding:16px 26px 0">
+          <div class="ql hit"><time>00:30</time><p><u>번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요.</u><span class="mg">상대가 준 번호는 같은 조직으로 연결됩니다</span></p></div>
+          <div class="ql"><time>00:41</time><p style="color:#777">나: 불러주신 번호로 걸어볼게요</p></div>
+          <div class="ql hit"><time>02:52</time><p><u>가족분께도 말씀하시면 안 됩니다.</u><span class="mg">이 말이 나오면 사기입니다</span></p></div>
+        </div>
+      </div></div><small>복기: 기사처럼 읽고, 빨간 물결선이 끊을 곳</small></div>
+    </div>
+  </div>
+
+  <!-- ================= C ================= -->
+  <div class="dir">
+    <h2>C. 밤에 받는 전화처럼 <span>검은 화면, 큰 숫자, 소리 중심. 가장 긴장감 있고 단호함</span></h2>
+    <div class="row">
+      <div class="cell"><div class="s C"><div class="col">
+        <div class="sb"><span>23:10</span><span>41%</span></div>
+        <div class="p1"><h1>끊어도<br>됩니다.</h1><p>이 앱은 연습용 사기 전화를 겁니다. 돈도, 전화도 실제로 나가지 않습니다.</p></div>
+        <div class="slide"><i><svg><use href="#ph"/></svg></i>밀어서 첫 전화 받기</div>
+      </div></div><small>첫 화면: 옛날 폰의 '밀어서 받기'</small></div>
+
+      <div class="cell"><div class="s C"><div class="col">
+        <div class="sb"><span>23:12</span><span>41%</span></div>
+        <div class="hd"><b>걸려올 전화 9통</b><span>받은 전화 1통</span></div>
+        <div class="nr"><div class="n">02-2148-XXXX</div><div class="d"><em>새 전화</em>주민센터라는 사람</div></div>
+        <div class="nr"><div class="n">1588-XXXX</div><div class="d"><em>새 전화</em>카드 배송원</div></div>
+        <div class="nr"><div class="n">112</div><div class="d"><em>새 전화</em>번호가 진짜처럼 보이는 전화</div></div>
+        <div class="nr done"><div class="n">010-XXXX-1234</div><div class="d"><em>끊음</em>아들 목소리 · 0:48</div></div>
+        <div class="nr"><div class="n">1577-XXXX</div><div class="d"><em>새 전화</em>정보 유출 보상 대출</div></div>
+      </div></div><small>홈: 번호 자체를 크게. 이름보다 번호가 먼저 보임</small></div>
+
+      <div class="cell"><div class="s C"><div class="col">
+        <div class="sb"><span>23:13</span><span>41%</span></div>
+        <div class="tm"><b>주민센터라는 사람</b><span>00:34 · 연습 중</span></div>
+        <div class="lw" id="lw"></div>
+        <div class="big"><small>상대</small><p>신용정보원에 바로 신고하셔야 해요. 번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요.</p></div>
+        <div class="opts"><button>불러주신 번호로 걸어볼게요</button><button>주민센터 번호를 알려주세요</button><button>끊고 주민센터에 직접 갈게요</button></div>
+        <div class="end"><svg><use href="#ph"/></svg></div>
+      </div></div><small>통화 중: 자막 한 줄을 크게</small></div>
+
+      <div class="cell"><div class="s C"><div class="col">
+        <div class="sb"><span>23:21</span><span>40%</span></div>
+        <div class="stp"><div class="amt" style="text-decoration:none">이*수 님에게 30,000,000원</div><h2>멈추세요.</h2><p>지금 통화 중인 사람이 시킨 송금이라면, 그 사람은 검사도 팀장도 아닙니다.</p></div>
+        <button class="wbtn">보내지 않기</button><button class="gbtn">그래도 보내기</button>
+      </div></div><small>송금 직전</small></div>
+
+      <div class="cell"><div class="s C"><div class="col">
+        <div class="sb"><span>23:24</span><span>40%</span></div>
+        <div class="rvh"><small>통화 녹음 · 4분 10초</small><b>끊을 수 있던 곳,<br>세 번 있었습니다.</b></div>
+        <div class="scrub"><div class="bars" id="cb"></div>
+          <div class="mk" style="left:12%"><b>1</b></div><div class="mk" style="left:47%"><b>2</b></div><div class="mk" style="left:70%"><b>3</b></div>
+          <div class="ax"><span>00:00</span><span>04:10</span></div></div>
+        <div class="focus"><time>1 · 00:30</time><p>"번호 불러드릴게요. <span style="white-space:nowrap">02-0123-4567</span>이에요."</p><span>상대가 알려준 번호로 거는 순간, 받는 사람은 모두 같은 조직입니다.</span></div>
+        <div class="ml"><div><time>02:12</time>기관 이름이 바뀌었는데 번호는 그대로</div><div><time>02:52</time>"가족분께도 말씀하시면 안 됩니다"</div></div>
+      </div></div><small>복기: 녹음 파형 위 빨간 표시를 눌러 그 대목만 다시 듣기</small></div>
+    </div>
+  </div>
+</div>
+<script>
+function bars(el,n,hmin,hmax,seed,red){let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let h='';for(let i=0;i<n;i++){const v=hmin+r()*(hmax-hmin)*(0.4+0.6*Math.abs(Math.sin(i/5)));h+=`<i style="height:${v.toFixed(0)}px" class="${red&&red.some(([a,b])=>i>=a&&i<=b)?'r':''}"></i>`}el.innerHTML=h}
+bars(document.getElementById('wa'),70,6,44,7,[[8,11],[48,51]]);
+bars(document.getElementById('cb'),90,6,54,3);
+bars(document.getElementById('lw'),26,6,36,5);
+</script>
+</body>
+</html>

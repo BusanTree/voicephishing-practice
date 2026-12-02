@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보이스피싱 체험 화면 방향 10가지 (2차)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e7e6e1;color:#1a1a1a;font-family:'Noto Sans KR',sans-serif;word-break:keep-all}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.top{padding:44px 48px 8px;max-width:1240px}
+.top h1{font-size:21px;font-weight:700}
+.top p{font-size:15px;color:#555;margin-top:8px;line-height:1.65;max-width:760px}
+.board{display:flex;flex-wrap:wrap;gap:60px 44px;padding:36px 48px 100px}
+.it{width:360px}
+.it h2{font-size:15px;font-weight:700;margin-bottom:10px}
+.it h2 span{color:#8a8a84;margin-right:8px;font-weight:500}
+.it p{font-size:13.5px;color:#555;margin-top:12px;line-height:1.6}
+.it p b{color:#1a1a1a;font-weight:700}
+.scr{width:360px;height:760px;position:relative;overflow:hidden;border:1px solid #bdbcb5;background:#fff}
+.st{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:13px;font-weight:500;font-family:'Noto Sans KR'}
+.st i{font-style:normal;font-size:12px;letter-spacing:.5px}
+
+/* 01 galaxy incoming */
+.g1{background:#1e2127;color:#fff}
+.g1 .prac{background:#ffd400;color:#111;font-size:13px;font-weight:700;text-align:center;padding:5px 0}
+.g1 .who{margin-top:118px;text-align:center}
+.g1 .num{font-size:37px;font-weight:400;letter-spacing:.3px}
+.g1 .loc{font-size:16px;color:#a3a8b1;margin-top:10px}
+.g1 .cb{position:absolute;bottom:132px;left:0;right:0;display:flex;justify-content:space-between;padding:0 52px}
+.g1 .c{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.g1 .c svg{width:34px;height:34px;fill:#fff}
+.g1 .ok{background:#2fb34f}.g1 .no{background:#e5433a}.g1 .no svg{transform:rotate(135deg)}
+.g1 .msg{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-size:15px;color:#c9ccd2}
+
+/* 02 newspaper */
+.g2{background:#f2eee3;color:#151515;font-family:'Noto Serif KR',serif;padding:0 18px}
+.g2 .mh{border-bottom:4px double #151515;padding:10px 0 4px;text-align:center;font-weight:900;font-size:30px;letter-spacing:-1px}
+.g2 .dl{display:flex;justify-content:space-between;font-family:'Noto Sans KR';font-size:11.5px;border-bottom:1px solid #151515;padding:4px 0 3px}
+.g2 .k{font-family:'Noto Sans KR';font-weight:700;color:#b3121b;font-size:13.5px;margin-top:14px}
+.g2 h3{font-size:29px;font-weight:900;line-height:1.24;letter-spacing:-1.2px;margin-top:4px}
+.g2 .ld{font-size:16px;line-height:1.62;margin-top:10px;text-align:justify}
+.g2 .tr{border-top:2px solid #151515;border-bottom:1px solid #151515;margin-top:14px;padding:8px 0 10px;font-family:'Noto Sans KR'}
+.g2 .tr small{font-size:12px;font-weight:700;display:block;margin-bottom:4px}
+.g2 .tr div{font-size:15.5px;line-height:1.5;display:flex;gap:8px;margin-top:4px}
+.g2 .tr div b{flex:none;width:22px}
+.g2 .qq{font-size:19px;font-weight:900;margin:14px 0 8px}
+.g2 .op{display:block;width:100%;text-align:left;border:1.5px solid #151515;padding:11px 12px;font-family:'Noto Sans KR';font-weight:700;font-size:17px;margin-top:-1.5px}
+
+/* 03 road sign */
+.g3{background:#ffd400;color:#111}
+.g3 .band{background:#111;color:#ffd400;font-weight:700;font-size:14px;padding:8px 18px;display:flex;justify-content:space-between}
+.oct{width:226px;height:226px;margin:58px auto 0;background:#fff;clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);display:flex;align-items:center;justify-content:center}
+.oct div{width:210px;height:210px;background:#d71920;clip-path:inherit;display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans';font-size:76px;color:#fff;padding-top:6px}
+.g3 h3{font-family:'Black Han Sans';font-weight:400;font-size:46px;text-align:center;margin-top:30px;letter-spacing:-1px}
+.g3 .s{font-size:20px;font-weight:700;text-align:center;line-height:1.5;margin-top:10px}
+.g3 .bt{position:absolute;left:18px;right:18px;bottom:42px;display:flex;flex-direction:column;gap:10px}
+.g3 .b1{background:#111;color:#ffd400;height:74px;font-family:'Black Han Sans';font-size:29px}
+.g3 .b2{border:4px solid #111;height:64px;font-size:21px;font-weight:900}
+.g3 .hz{position:absolute;bottom:0;left:0;right:0;height:20px;background:repeating-linear-gradient(-45deg,#111 0 14px,#ffd400 14px 28px)}
+
+/* 04 ATM */
+.g4{background:#0f3f93;color:#fff;font-family:'Nanum Gothic',sans-serif}
+.g4 .hd{background:#08275e;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.g4 .hd b{font-size:22px;font-weight:800}
+.g4 .hd span{font-size:13px;color:#ffd200;font-weight:700}
+.g4 .sp{font-size:13px;padding:10px 16px;color:#9fbdf0;font-weight:700}
+.g4 .sp em{font-style:normal;color:#ffd200}
+.g4 table{margin:2px 14px 0;width:332px;border-collapse:collapse;background:#fff;color:#111;border:2px solid #8fa8d6}
+.g4 td{border-bottom:1px solid #c9d4ea;padding:11px 10px;font-size:17px;font-weight:800}
+.g4 td:first-child{background:#e3eaf7;width:104px;font-size:14.5px;font-weight:700;color:#24375e}
+.g4 .won{color:#c81e1e;font-size:24px}
+.g4 .pr{color:#ffd200;font-size:18px;font-weight:800;text-align:center;margin:22px 0 0;line-height:1.5}
+.g4 .kb{position:absolute;left:14px;right:14px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4 .k{height:68px;border-radius:4px;font-size:23px;font-weight:800;color:#111;background:linear-gradient(#fdfdfd,#d4d4d4);border:2px solid #5d6e8f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.g4 .k.ok{background:linear-gradient(#45c264,#1e8a3b);color:#fff}
+.g4 .k.cn{background:linear-gradient(#ea5656,#b32424);color:#fff}
+.g4 .tk{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:#9fbdf0}
+
+/* 05 radio drama */
+.g5{background:#14110d;color:#f2ebe0;font-family:'Gowun Batang',serif}
+.g5 .tt{padding:18px 24px 0;font-size:13.5px;color:#8d8478;font-family:'Noto Sans KR'}
+.g5 .ln{padding:0 24px;margin-top:26px}
+.g5 .ln small{font-family:'Noto Sans KR';font-size:13px;color:#8d8478;display:block;margin-bottom:4px}
+.g5 .ln div{font-size:20px;line-height:1.5}
+.g5 .old{opacity:.38}.g5 .mid{opacity:.6}
+.g5 .now small{color:#e3684f;font-weight:700}
+.g5 .now div{font-size:30px;font-weight:700;line-height:1.45;letter-spacing:-.5px}
+.g5 .tm{position:absolute;left:24px;right:24px;bottom:178px;font-family:'Noto Sans KR';font-size:13px;color:#8d8478;display:flex;justify-content:space-between}
+.g5 .bar{position:absolute;left:24px;right:24px;bottom:166px;height:2px;background:#3a332a}
+.g5 .bar i{display:block;width:46%;height:2px;background:#e3684f}
+.g5 .hint{position:absolute;left:0;right:0;bottom:130px;text-align:center;font-family:'Noto Sans KR';font-size:15px;color:#a89e90}
+.g5 .end{position:absolute;left:24px;right:24px;bottom:42px;height:80px;background:#d8432c;color:#fff;font-family:'Noto Sans KR';font-weight:900;font-size:27px;border-radius:6px}
+.g5 .again{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Noto Sans KR';font-size:15px;color:#a89e90;text-decoration:underline}
+
+/* 06 grandchild note */
+.g6{background:#fbf8ef;font-family:'Nanum Pen Script',cursive;color:#2b2b2b;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#c6d6ea 39px,#c6d6ea 40px);background-position:0 22px}
+.g6:before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#eaa2a2}
+.g6 .tape{position:absolute;top:10px;left:118px;width:124px;height:30px;background:rgba(222,210,170,.75);transform:rotate(-3deg)}
+.g6 .hw{position:relative;padding:62px 18px 0 58px;font-size:33px;line-height:40px}
+.g6 .sms{position:relative;margin:14px 6px 12px -8px;background:#fff;border:1px solid #dcdcdc;padding:10px 12px;font-family:'Noto Sans KR';font-size:15px;line-height:1.55;transform:rotate(-1.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.07)}
+.g6 .sms small{display:block;font-size:11.5px;color:#888;margin-bottom:2px}
+.g6 mark{background:linear-gradient(transparent 52%,#fff07a 52%);color:inherit}
+.g6 .sig{text-align:right;padding-right:8px}
+.g6 .call{position:absolute;left:18px;right:18px;bottom:30px;height:62px;background:#2b2b2b;color:#fff;font-family:'Noto Sans KR';font-weight:700;font-size:20px;border-radius:8px}
+.g6 .arr{position:absolute;left:250px;top:300px;width:70px;height:70px}
+
+/* 07 daily calendar */
+.g7{background:#e9e5da}
+.g7 .bind{height:30px;background:#7b1d1d;display:flex;justify-content:center;gap:150px;align-items:center}
+.g7 .bind i{width:12px;height:12px;border-radius:50%;background:#e9e5da}
+.g7 .sh{position:absolute;top:30px;left:12px;right:12px;bottom:12px;background:#fffdf6;border-top:2px dashed #cfc8b8;padding:12px 18px 0;font-family:'Noto Serif KR',serif;color:#1d1d1d}
+.g7 .ym{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.g7 .ym span:last-child{color:#c8102e}
+.g7 .d{font-size:176px;font-weight:900;color:#c8102e;text-align:center;line-height:1;margin-top:4px}
+.g7 .w{text-align:center;font-size:21px;letter-spacing:8px;margin-top:2px;padding-left:8px}
+.g7 hr{border:0;border-top:1px solid #1d1d1d;margin:14px 0 12px}
+.g7 .lb{font-family:'Noto Sans KR';font-weight:700;color:#c8102e;font-size:14px}
+.g7 .sm{font-family:'Noto Sans KR';font-size:17px;line-height:1.55;border-left:4px solid #1d1d1d;padding:4px 0 4px 12px;margin-top:8px}
+.g7 .q{font-size:22px;font-weight:700;margin-top:16px;text-align:center}
+.g7 .stamps{display:flex;justify-content:space-around;margin-top:16px}
+.g7 .stp{width:118px;height:118px;border-radius:50%;border:4px solid #c8102e;box-shadow:inset 0 0 0 4px #fffdf6,inset 0 0 0 6px #c8102e;color:#c8102e;font-family:'Noto Sans KR';font-weight:900;font-size:24px}
+.g7 .stp:first-child{transform:rotate(-7deg)}.g7 .stp:last-child{transform:rotate(5deg)}
+
+/* 08 red pen over SMS */
+.g8{background:#fff;color:#111}
+.g8 .hd{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;font-size:20px;font-weight:500}
+.g8 .hd .bk{font-size:26px;line-height:1}
+.g8 .hd svg{margin-left:auto;width:22px;height:22px;fill:#333}
+.g8 .dt{text-align:center;font-size:12px;color:#888;margin:12px 0 14px}
+.g8 .bb{margin-left:16px;max-width:262px;background:#f0f0f2;border-radius:18px;padding:12px 14px;font-size:17.5px;line-height:1.55}
+.g8 .bb a{color:#1a56c9;text-decoration:underline}
+.g8 .tm{margin:5px 0 0 20px;font-size:12px;color:#888}
+.g8 .pen{position:absolute;inset:0;pointer-events:none}
+.g8 .nt{position:absolute;font-family:'Nanum Pen Script';color:#d0021b;font-size:31px;line-height:1.05}
+.g8 .tip{position:absolute;left:0;right:0;bottom:70px;background:#222;color:#fff;font-size:16px;font-weight:500;padding:13px 18px}
+.g8 .in{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid #eee}
+.g8 .in i{width:34px;height:34px;border-radius:50%;border:1.5px solid #999;flex:none}
+.g8 .in span{flex:1;height:42px;border-radius:21px;background:#f2f2f4;color:#999;font-size:15px;display:flex;align-items:center;padding-left:16px}
+
+/* 09 TV news reenactment */
+.g9{background:#000;color:#fff}
+.g9 .tv{position:relative;height:300px;background:radial-gradient(ellipse at 62% 38%,#4a4f59 0%,#1a1d22 55%,#08090b 100%);overflow:hidden}
+.g9 .tv .head{position:absolute;left:196px;top:74px;width:58px;height:66px;border-radius:50% 50% 46% 46%;background:#07080a}
+.g9 .tv .body{position:absolute;left:150px;top:132px;width:150px;height:160px;border-radius:70px 70px 0 0;background:#07080a}
+.g9 .tv .hand{position:absolute;left:236px;top:106px;width:22px;height:46px;border-radius:8px;background:#07080a;transform:rotate(18deg)}
+.g9 .rl{position:absolute;top:12px;left:12px;background:#fff;color:#000;font-size:12px;font-weight:900;padding:2px 7px}
+.g9 .bug{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;color:rgba(255,255,255,.75)}
+.g9 .l3{position:absolute;left:0;right:22px;bottom:16px}
+.g9 .l3 .a{background:#0a3d91;font-size:17px;font-weight:700;padding:6px 12px}
+.g9 .l3 .b{background:#fff;color:#000;font-size:15px;font-weight:900;padding:5px 12px;display:inline-block}
+.g9 .an{padding:24px 22px 0}
+.g9 .an small{font-size:13px;color:#8e8e8e}
+.g9 .an h3{font-size:27px;font-weight:900;line-height:1.35;margin-top:4px;letter-spacing:-.5px}
+.g9 ol{list-style:none;margin:20px 0 0;border-top:1px solid #333}
+.g9 li{display:flex;align-items:center;gap:16px;height:80px;border-bottom:1px solid #333;padding:0 22px;font-size:20px;font-weight:700}
+.g9 li b{font-size:32px;color:#ffd200;width:22px;font-weight:900}
+
+/* 10 public form */
+.g10{background:#fff;color:#111;padding:14px 14px 0}
+.g10 .fn{font-size:12px;color:#444}
+.g10 .ti{border:2px solid #111;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:26px;padding:14px 0;margin-top:8px}
+.g10 .sub{font-size:14.5px;margin:10px 2px}
+.g10 table{width:100%;border-collapse:collapse;border:2px solid #111}
+.g10 th{background:#ececec;font-size:13.5px;font-weight:700;padding:6px 2px;border:1px solid #111}
+.g10 td{border:1px solid #111;font-size:16.5px;font-weight:500;padding:0 8px;height:68px;line-height:1.35}
+.g10 td.n{text-align:center;width:34px;padding:0;font-size:14px}
+.g10 td.c{width:52px;text-align:center;padding:0}
+.g10 .bx{display:inline-block;width:26px;height:26px;border:2px solid #111;position:relative;vertical-align:middle}
+.g10 .bx svg{position:absolute;left:-4px;top:-10px;width:36px;height:36px}
+.g10 .res{border:2px solid #c8102e;color:#c8102e;font-weight:700;font-size:18px;line-height:1.5;padding:12px 14px;margin-top:16px}
+.g10 .sg{margin-top:26px;font-size:17px;line-height:2.1;text-align:right;padding-right:6px;position:relative}
+.g10 .ft{position:absolute;left:14px;right:14px;bottom:14px;font-size:12px;color:#666;border-top:1px solid #111;padding-top:6px}
+.g10 .seal{position:absolute;right:-6px;bottom:-8px;width:54px;height:54px;border-radius:50%;border:3px solid #c8102e;color:#c8102e;font-family:'Nanum Myeongjo';font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.85}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+</svg>
+
+<div class="top">
+  <h1>보이스피싱 체험 · 화면 방향 10가지 (2차)</h1>
+  <p>1차 샘플은 버리고 처음부터 다시 했어요. 이번에는 어르신들이 평소에 이미 보는 것들, 그러니까 갤럭시 전화 화면, 신문, 표지판, ATM, 일력, 주민센터 서식 같은 데서 화면 모양을 가져왔어요. 하나를 골라 전체 톤으로 써도 되고, 상황별로 섞어 써도 돼요. 화면 속 예시는 2026년 금감원·경찰청이 경고한 수법(주민센터 사칭, 카드 배송, 법원 등기, 화면에 112가 뜨는 전화, 가족 목소리 복제, 유출 보상 대출)으로 바꿨어요. 번호와 주소는 전부 연습용 가짜입니다.</p>
+</div>
+
+<div class="board">
+
+<!-- 01 -->
+<div class="it">
+  <h2><span>01</span>갤럭시 전화 화면 그대로</h2>
+  <div class="scr g1">
+    <div class="st"><span>12:47</span><i>LTE ▂▄▆ 87%</i></div>
+    <div class="prac">연습 화면입니다</div>
+    <div class="who">
+      <div class="num" style="font-size:54px">112</div>
+      <div class="loc">유선전화</div>
+    </div>
+    <div class="cb">
+      <div class="c ok"><svg><use href="#ph"/></svg></div>
+      <div class="c no"><svg><use href="#ph"/></svg></div>
+    </div>
+    <div class="msg">메시지 보내기</div>
+  </div>
+  <p><b>참고한 것:</b> 삼성 기본 전화 앱. 화면에 112가 떠도 사기범일 수 있다는 걸(악성앱 번호 조작) 직접 겪게 해요. 설명은 끊고 난 뒤에만 나와요. 가장 실감 나지만, 시작 전에 미리 알려드리지 않으면 놀라실 수 있어요.</p>
+</div>
+
+<!-- 02 -->
+<div class="it">
+  <h2><span>02</span>신문 지면</h2>
+  <div class="scr g2">
+    <div class="mh">생활안전신문</div>
+    <div class="dl"><span>2026년 12월 2일 수요일</span><span>제3호 · 오늘의 수법 ①</span></div>
+    <div class="k">주민센터 사칭 · 금감원 소비자경보</div>
+    <h3>“누가 신분증을<br>들고 왔었어요”<br>친절한 전화가 시작이다</h3>
+    <p class="ld">의심받는 게 아니라 보호받는다고 느끼게 만든다. 그리고 “이 번호로 신고해 보시라”며 번호를 불러 준다. 그 번호부터 끝까지 전부 같은 조직이다.</p>
+    <div class="tr">
+      <small>통화 내용 (재구성)</small>
+      <div><b>남</b><span>○○동 주민센터입니다. 어떤 분이 선생님 신분증이랑 위임장을 갖고 왔다가 급히 나가셨어요.</span></div>
+      <div><b>나</b><span>네? 저는 맡긴 적이 없는데요.</span></div>
+    </div>
+    <div class="qq">여러분이라면 어떻게 하시겠습니까?</div>
+    <button class="op">① 알려주는 신용정보원 번호로 건다</button>
+    <button class="op">② 주민센터 번호를 물어보고 건다</button>
+    <button class="op">③ 끊고 주민센터에 직접 간다</button>
+  </div>
+  <p><b>참고한 것:</b> 종이 신문 사회면. 읽는 데 익숙한 분들께 편하고, 가장 점잖은 톤이에요. 선택지 ②도 함정이라는 걸(상대가 불러준 번호는 무조건 가짜) 알려줄 수 있어요. 대신 '겪는다'기보다 '읽고 고른다'에 가까워요.</p>
+</div>
+
+<!-- 03 -->
+<div class="it">
+  <h2><span>03</span>정지 표지판</h2>
+  <div class="scr g3">
+    <div class="band"><span>연습 · 1번째 상황</span><span>자산검수 송금</span></div>
+    <div class="oct"><div>멈춤</div></div>
+    <h3>돈 보내지 마세요</h3>
+    <div class="s">'자산검수', '수사 끝나면 돌려준다'며<br>돈을 보내라는 기관은 없습니다.</div>
+    <div class="bt">
+      <button class="b1">보내지 않겠습니다</button>
+      <button class="b2">딸에게 먼저 전화하기</button>
+    </div>
+    <div class="hz"></div>
+  </div>
+  <p><b>참고한 것:</b> 도로의 정지 표지, 공사장 경고판. 앱 전체에 쓰는 톤이 아니라, 송금 직전처럼 꼭 멈춰야 하는 순간에만 쓰는 화면이에요.</p>
+</div>
+
+<!-- 04 -->
+<div class="it">
+  <h2><span>04</span>은행 ATM</h2>
+  <div class="scr g4">
+    <div class="hd"><b>계좌이체</b><span>남은 시간 58초</span></div>
+    <div class="sp">1 받는 분 &gt; 2 금액 &gt; <em>3 내용 확인</em></div>
+    <table>
+      <tr><td>받으시는 분</td><td>이*수</td></tr>
+      <tr><td>받는 은행</td><td>연습은행</td></tr>
+      <tr><td>계좌번호</td><td>110-***-482910</td></tr>
+      <tr><td>보내실 금액</td><td class="won">3,000,000 원</td></tr>
+    </table>
+    <div class="pr">내용이 맞으면<br>[확인]을 누르십시오.</div>
+    <div class="kb">
+      <button class="k">정정</button>
+      <button class="k">처음으로</button>
+      <button class="k cn">취소</button>
+      <button class="k ok">확인</button>
+    </div>
+    <div class="tk">※ 연습 화면입니다. 실제로 돈이 나가지 않습니다.</div>
+  </div>
+  <p><b>참고한 것:</b> 은행 ATM 화면. 사기범이 '자산검수 담당자'라고 부른 개인 명의 계좌로 보내는 장면이에요. '확인'을 누르면 03번 정지 화면이 떠요. 남은 시간 표시까지 실제 기계처럼 넣었어요.</p>
+</div>
+
+<!-- 05 -->
+<div class="it">
+  <h2><span>05</span>라디오극장</h2>
+  <div class="scr g5">
+    <div class="st" style="color:#8d8478"><span>12:47</span><i>87%</i></div>
+    <div class="tt">라디오극장 · 제5화 「엄마, 나야」 · 발신: 아들</div>
+    <div class="ln old" style="margin-top:44px"><small>나</small><div>응, 우리 아들?</div></div>
+    <div class="ln mid"><small>아들 목소리</small><div>엄마... 나 사고 났어. 어떡해. (울음)</div></div>
+    <div class="ln now"><small>모르는 남자 · 지금</small><div>어머님, 아드님이 제 차를 받았어요. 합의금만 보내주시면 조용히 끝냅니다. 전화 끊으시면 안 돼요.</div></div>
+    <div class="tm"><span>00:41</span><span>4 / 9</span></div>
+    <div class="bar"><i></i></div>
+    <div class="hint">끊고 싶을 때 언제든 누르세요</div>
+    <button class="end">전화 끊기</button>
+    <div class="again">한 번 더 듣기</div>
+  </div>
+  <p><b>참고한 것:</b> 라디오 드라마. 화면은 자막뿐이고 귀로 들어요. 문제도 선택지도 없이 "언제 끊을지"를 직접 정하는 방식이에요. 아들 번호에 아들 목소리(AI 복제)까지 들려주는 상황이라 귀로 겪는 게 가장 효과가 커요.</p>
+</div>
+
+<!-- 06 -->
+<div class="it">
+  <h2><span>06</span>손주가 써준 쪽지</h2>
+  <div class="scr g6">
+    <div class="tape"></div>
+    <div class="hw">
+      할머니!<br>카드 왔다는 연락 오면<br>여기 번호로 걸지 마요
+      <div class="sms"><small>[Web발신]</small>[○○카드] 신규 카드 발급이 접수되었습니다. 본인 신청이 아닌 경우 <mark>고객센터 1588-XXXX</mark></div>
+      카드 뒷면 번호로만!<br>앱 깔라고 하면 끊기<br>헷갈리면 저한테 전화!
+      <div class="sig">- 민지가</div>
+    </div>
+    <svg class="arr" viewBox="0 0 70 70" fill="none" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"><path d="M8 8c20 4 40 18 46 46"/><path d="M44 46l10 9 5-13"/></svg>
+    <button class="call">민지에게 전화 걸기</button>
+  </div>
+  <p><b>참고한 것:</b> 냉장고에 붙여둔 손주 메모. 예시는 문자에 들어 있는 가짜 고객센터 번호로 전화하게 만드는 카드 발급 사칭 수법이에요. 가족이 직접 쪽지를 써서 링크로 보내는 기능으로 키울 수 있어요. 가족이 함께 쓰는 서비스로 가고 싶다면 이 방향이에요.</p>
+</div>
+
+<!-- 07 -->
+<div class="it">
+  <h2><span>07</span>하루 한 장 일력</h2>
+  <div class="scr g7">
+    <div class="bind"><i></i><i></i></div>
+    <div class="sh">
+      <div class="ym"><span>2026년 12월</span><span>10일 중 2일째</span></div>
+      <div class="d">2</div>
+      <div class="w">수요일</div>
+      <hr>
+      <div class="lb">오늘의 전화</div>
+      <div class="sm">“법원에서 보낸 등기가 두 번 반송됐습니다. 직접 받으실지, 문자로 보내드리는 링크에서 열람하실지 고르세요.”</div>
+      <div class="q">어떻게 하시겠어요?</div>
+      <div class="stamps"><button class="stp" style="font-size:21px;line-height:1.25">링크로<br>열람</button><button class="stp" style="font-size:21px;line-height:1.25">법원에<br>직접 문의</button></div>
+    </div>
+  </div>
+  <p><b>참고한 것:</b> 한 장씩 뜯는 일력. 하루에 한 상황씩 10일 동안 해요. 예시는 선택권을 주는 척하며 링크로 유도하는 법원 등기 반송 수법이에요. 한 번에 다 하지 않아도 되고, 매일 열어볼 이유가 생겨요.</p>
+</div>
+
+<!-- 08 -->
+<div class="it">
+  <h2><span>08</span>문자 위에 빨간펜</h2>
+  <div class="scr g8">
+    <div class="st"><span>10:15</span><i>LTE 91%</i></div>
+    <div class="hd"><span class="bk">‹</span><span>070-1234-5678</span><svg><use href="#ph"/></svg></div>
+    <div class="dt">2026년 12월 2일 수요일</div>
+    <div class="bb">[○○카드] 정보유출 피해고객 안내<br><span id="nm">김순자</span>님은 특별 금리우대 대상입니다. 사전승인 한도 4,200만원<br><a>hxxps://card-care.top/l</a></div>
+    <div class="tm">오전 10:14</div>
+    <svg class="pen" viewBox="0 0 360 760" fill="none" stroke="#d0021b" stroke-width="2.6" stroke-linecap="round">
+      <path d="M30 47C60 33 150 32 178 42C196 50 186 70 160 72C120 76 64 74 40 66C24 60 24 50 40 44"/>
+      <path d="M28 214c16 2 34 2 54-1"/>
+      <path d="M26 277C60 263 196 262 226 273C244 281 234 303 206 305C150 309 70 308 40 301C20 295 20 283 36 277"/>
+      <path d="M150 311c16 22 26 48 26 74"/><path d="M166 375l10 14 8-15"/>
+    </svg>
+    <div class="nt" style="left:196px;top:36px;transform:rotate(-5deg);font-size:28px">모르는 번호</div>
+    <div class="nt" style="left:284px;top:150px;transform:rotate(4deg);font-size:26px">이름<br>안다고<br>진짜<br>아님</div>
+    <div class="nt" style="left:92px;top:396px;transform:rotate(-3deg)">링크 말고<br>카드 뒷면 번호로!</div>
+    <div class="tip">빨간 줄 친 곳을 누르면 설명을 들려드려요</div>
+    <div class="in"><i></i><span>메시지 입력</span></div>
+  </div>
+  <p><b>참고한 것:</b> 삼성 문자 앱과 선생님 빨간펜. 실제 문자 화면 위에 손으로 그은 표시만 얹었어요. 예시는 2026년 10월 금융당국이 경고한 유출 피해 보상 빙자 대출 문자예요.</p>
+</div>
+
+<!-- 09 -->
+<div class="it">
+  <h2><span>09</span>뉴스 재연 화면</h2>
+  <div class="scr g9">
+    <div class="st" style="color:#aaa"><span>12:47</span><i>87%</i></div>
+    <div class="tv">
+      <div class="head"></div><div class="body"></div><div class="hand"></div>
+      <div class="rl">재연</div><div class="bug">생활안전TV</div>
+      <div class="l3"><div class="a">"엄마, 나야"... 아들 목소리 그대로 복제</div><div class="b">번호·목소리 같아도 끊고 다시 걸어 확인</div></div>
+    </div>
+    <div class="an">
+      <small>앵커 질문</small>
+      <h3>이 전화를 받았다면,<br>가장 먼저 할 일은?</h3>
+    </div>
+    <ol>
+      <li><b>1</b>아들 목소리니 돈을 보낸다</li>
+      <li><b>2</b>아들을 다시 바꿔달라고 한다</li>
+      <li><b>3</b>끊고 저장된 번호로 다시 건다</li>
+    </ol>
+  </div>
+  <p><b>참고한 것:</b> 저녁 뉴스의 재연 장면과 하단 자막. TV로 늘 보던 형식이라 따로 설명할 필요가 없어요. 대신 재연 영상(배우나 생성 영상)이 있어야 제대로 살아나요.</p>
+</div>
+
+<!-- 10 -->
+<div class="it">
+  <h2><span>10</span>주민센터 서식</h2>
+  <div class="scr g10">
+    <div class="fn">[연습 서식 제1호]</div>
+    <div class="ti">보이스피싱 자가점검표</div>
+    <div class="sub">방금 받은 전화를 떠올리며 표시하세요.</div>
+    <table>
+      <tr><th>번호</th><th>점검 항목</th><th>예</th><th>아니오</th></tr>
+      <tr><td class="n">1</td><td>내가 건 번호를 상대가 불러줬다</td><td class="c"><span class="bx"><svg viewBox="0 0 36 36" fill="none" stroke="#1f3fa8" stroke-width="3" stroke-linecap="round"><path d="M7 20l8 8L31 6"/></svg></span></td><td class="c"><span class="bx"></span></td></tr>
+      <tr><td class="n">2</td><td>내 이름·생년을 이미 알고 있었다</td><td class="c"><span class="bx"><svg viewBox="0 0 36 36" fill="none" stroke="#1f3fa8" stroke-width="3" stroke-linecap="round"><path d="M6 19l9 9L30 5"/></svg></span></td><td class="c"><span class="bx"></span></td></tr>
+      <tr><td class="n">3</td><td>돈을 '검수'·'보관'해 준다고 했다</td><td class="c"><span class="bx"><svg viewBox="0 0 36 36" fill="none" stroke="#1f3fa8" stroke-width="3" stroke-linecap="round"><path d="M7 21l7 7L31 7"/></svg></span></td><td class="c"><span class="bx"></span></td></tr>
+      <tr><td class="n">4</td><td>아무에게도 말하지 말라고 했다</td><td class="c"><span class="bx"><svg viewBox="0 0 36 36" fill="none" stroke="#1f3fa8" stroke-width="3" stroke-linecap="round"><path d="M6 20l9 8L30 6"/></svg></span></td><td class="c"><span class="bx"></span></td></tr>
+      <tr><td class="n">5</td><td>은행에서 할 핑계를 정해줬다</td><td class="c"><span class="bx"></span></td><td class="c"><span class="bx"><svg viewBox="0 0 36 36" fill="none" stroke="#1f3fa8" stroke-width="3" stroke-linecap="round"><path d="M7 20l8 8L31 6"/></svg></span></td></tr>
+    </table>
+    <div class="res">'예'가 하나라도 있으면 사기입니다.<br>끊고, 다른 전화로 112에 알리세요.</div>
+    <div class="sg">2026년 12월 2일<br>점검자 &nbsp;김순자 &nbsp;&nbsp;&nbsp;&nbsp;(인)<span class="seal">확인</span></div>
+    <div class="ft">이 서식은 연습용이며 어디에도 제출되지 않습니다.</div>
+  </div>
+  <p><b>참고한 것:</b> 주민센터 민원 서식. 상황이 하나 끝날 때마다 방금 들은 말을 스스로 점검하게 해요. 점수 대신 "어떤 말이 나오면 사기인지"가 남아요.</p>
+</div>
+
+</div>
+</body>
+</html>
+

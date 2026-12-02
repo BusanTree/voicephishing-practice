@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>미리 받는 전화</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --scale:1.15;
+  --g50:#F9FAFB;--g100:#F2F4F6;--g200:#E5E8EB;--g300:#D1D6DB;--g400:#B0B8C1;--g500:#8B95A1;--g600:#6B7684;--g700:#4E5968;--g800:#333D4B;--g900:#191F28;
+  --blue:#2F6FEB;--blueD:#2459C9;--blueP:#EAF1FE;--red:#E5484D;--redP:#FDEDEE;--green:#21A35A;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px * var(--scale))}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:var(--g900);-webkit-font-smoothing:antialiased;word-break:keep-all;overscroll-behavior:none;background:#fff}
+button,input{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;outline:none}
+button{cursor:pointer}
+#app{position:fixed;inset:0;overflow:hidden;background:#fff}
+@media (min-width:560px){
+  body{background:#E8EAED;min-height:100vh;display:grid;place-items:center}
+  #app{position:relative;width:390px;height:844px;border-radius:44px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 40px 80px -30px rgba(20,30,50,.35)}
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#fff;overflow:hidden}
+.screen.active{display:flex}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.pad{padding:0 24px}
+.tap{transition:transform .14s var(--ease),background-color .14s,opacity .14s}
+.tap:active{transform:scale(.97)}
+.top{height:56px;flex:none;display:flex;align-items:center;padding:0 8px;margin-top:env(safe-area-inset-top)}
+.iconbtn{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--g800)}
+.iconbtn:active{background:var(--g100)}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.h1{font-size:1.75rem;line-height:1.36;font-weight:700;letter-spacing:-.025em}
+.body{font-size:1.1875rem;line-height:1.6;color:var(--g700)}
+.cap{font-size:1rem;line-height:1.5;color:var(--g600)}
+.bottom{flex:none;padding:12px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:linear-gradient(rgba(255,255,255,0),#fff 24%)}
+.btn{height:3.6rem;border-radius:16px;font-size:1.1875rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:active{background:var(--blueD)}
+.btn.soft{background:var(--g100);color:var(--g800)}
+.btn.soft:active{background:var(--g200)}
+.btn.text{height:3rem;color:var(--g600);font-weight:500}
+.btn.danger{background:var(--red);color:#fff}
+
+/* welcome */
+.hero{margin:12px 20px 0;height:300px;border-radius:28px;background:var(--g100);position:relative;overflow:hidden}
+.noti{position:absolute;left:18px;right:18px;background:rgba(255,255,255,.92);border-radius:20px;padding:14px 16px;box-shadow:0 6px 20px -10px rgba(0,0,0,.18);display:flex;gap:12px;opacity:0;transform:translateY(14px)}
+.noti .ap{width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.noti .ap .ic{width:20px;height:20px;stroke-width:2.2}
+.noti .tt{display:flex;justify-content:space-between;font-size:13px;color:var(--g600);font-weight:500}
+.noti b{display:block;font-size:15px;font-weight:600;color:var(--g900);margin-top:2px}
+.noti p{font-size:14px;color:var(--g700);line-height:1.4;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.noti .mn{flex:1;min-width:0}
+.hero.play .noti{animation:notiIn .6s var(--ease) forwards}
+.hero.play .n2{animation-delay:.25s}.hero.play .n3{animation-delay:.5s}
+@keyframes notiIn{to{opacity:1;transform:none}}
+
+/* size picker */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.seg button{height:6.2rem;border-radius:18px;background:var(--g100);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;color:var(--g600);font-size:15px;font-weight:600}
+.seg button b{color:var(--g900);font-weight:700;line-height:1;margin-bottom:10px}
+.seg button.on{background:var(--blueP);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.preview{margin-top:20px;border-radius:18px;border:1px solid var(--g200);padding:18px;font-size:1.1875rem;line-height:1.6}
+.field{margin-top:28px;border-bottom:2px solid var(--g200);transition:border-color .2s}
+.field:focus-within{border-color:var(--blue)}
+.field input{width:100%;height:3.6rem;font-size:1.5rem;font-weight:600}
+.field input::placeholder{color:var(--g300)}
+
+/* main / tabs */
+.tabpane{display:none;flex:1;flex-direction:column;min-height:0}
+.tabpane.on{display:flex}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--g100);padding-bottom:env(safe-area-inset-bottom);background:#fff}
+.tabbar button{height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:var(--g400)}
+.tabbar button .ic{width:25px;height:25px}
+.tabbar button.on{color:var(--g900)}
+.largetitle{padding:20px 24px 8px;margin-top:env(safe-area-inset-top);font-size:1.75rem;font-weight:700;letter-spacing:-.025em}
+.prog{margin:8px 24px 0}
+.prog .cap b{color:var(--g900);font-weight:700}
+.prog .track{height:8px;border-radius:4px;background:var(--g100);margin-top:10px;overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .6s var(--ease)}
+.feature{margin:24px 20px 0;border-radius:24px;background:var(--g900);color:#fff;padding:22px 22px 20px;position:relative;overflow:hidden}
+.feature .k{font-size:15px;color:#9AA4B2;font-weight:500}
+.feature h3{font-size:1.5rem;line-height:1.35;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.feature p{font-size:1.0625rem;color:#C5CCD6;margin-top:6px;line-height:1.5}
+.feature .go{margin-top:18px;height:3.3rem;border-radius:14px;background:#fff;color:var(--g900);font-weight:700;font-size:1.125rem;width:100%}
+.sect{font-size:1.0625rem;font-weight:700;color:var(--g700);padding:32px 24px 8px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 24px;width:100%;text-align:left}
+.row:active{background:var(--g50)}
+.row .tile{width:3rem;height:3rem;border-radius:14px;background:var(--g100);display:flex;align-items:center;justify-content:center;color:var(--g700);flex:none}
+.row .tile .ic{width:1.5rem;height:1.5rem}
+.row .mn{flex:1;min-width:0}
+.row b{display:block;font-size:1.1875rem;font-weight:600;line-height:1.35}
+.row span{display:block;font-size:1rem;color:var(--g600);margin-top:2px;line-height:1.4}
+.row .rt{font-size:.9375rem;color:var(--g400);font-weight:500;flex:none}
+.row .rt.done{color:var(--green);font-weight:700}
+.row .chev{color:var(--g300);width:20px;height:20px}
+.row.locked b{color:var(--g500)}
+.rule{padding:18px 24px;display:flex;gap:16px;border-bottom:1px solid var(--g100)}
+.rule em{font-style:normal;flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--g900);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.rule b{font-size:1.1875rem;font-weight:700;line-height:1.45;display:block}
+.rule span{font-size:1.0625rem;color:var(--g600);line-height:1.5;display:block;margin-top:4px}
+.sos{margin:28px 20px 32px;border-radius:24px;background:var(--redP);padding:20px}
+.sos h4{font-size:1.1875rem;font-weight:700;color:#B4232A}
+.sos p{font-size:1rem;color:#8F3A3E;margin-top:4px;line-height:1.5}
+.sos a{display:flex;align-items:center;justify-content:space-between;margin-top:10px;background:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--g900)}
+.sos a b{font-size:1.5rem;font-weight:800;letter-spacing:.01em}
+.sos a span{font-size:1rem;color:var(--g600);text-align:right}
+.set{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--g100);gap:12px;width:100%;text-align:left}
+.set b{font-size:1.1875rem;font-weight:600}
+.set span{font-size:1rem;color:var(--g600)}
+.sw{width:56px;height:34px;border-radius:17px;background:var(--g300);position:relative;transition:background .2s;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:transform .25s var(--ease)}
+.sw.on{background:var(--blue)}.sw.on i{transform:translateX(22px)}
+.minis{display:flex;gap:6px}
+.minis button{width:46px;height:40px;border-radius:12px;background:var(--g100);font-weight:700;color:var(--g700)}
+.minis button.on{background:var(--g900);color:#fff}
+
+/* brief */
+.meta{display:flex;gap:14px;margin-top:14px;font-size:1rem;color:var(--g600);font-weight:500}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta .ic{width:18px;height:18px}
+.notebox{margin-top:24px;border-radius:18px;background:var(--g50);border:1px solid var(--g100);padding:16px 18px;font-size:1.0625rem;color:var(--g700);line-height:1.55}
+
+/* call screens */
+.dark{background:#111418;color:#fff}
+.practice{align-self:center;margin-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#C9CED6;background:rgba(255,255,255,.08);padding:6px 12px;border-radius:99px;flex:none}
+.practice i{width:7px;height:7px;border-radius:50%;background:#F5C542}
+.who{text-align:center;padding:0 24px;flex:none}
+.who .nm{font-size:2.1rem;font-weight:500;letter-spacing:.01em;line-height:1.2}
+.who .sub{font-size:1.0625rem;color:#9AA3AE;margin-top:10px}
+.incoming .who{margin-top:96px}
+.ans{margin-top:auto;display:flex;justify-content:space-between;padding:0 44px calc(64px + env(safe-area-inset-bottom))}
+.ans button{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:1.0625rem;font-weight:600;color:#E6E9ED}
+.ans .c{width:5rem;height:5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.ans .c .ic{width:2.1rem;height:2.1rem;fill:#fff;stroke:none}
+.ans .no .c{background:var(--red)}.ans .no .c .ic{transform:rotate(135deg)}
+.ans .yes .c{background:#2DB55D}
+.ans .yes .c:before{content:"";position:absolute;inset:0;border-radius:50%;background:#2DB55D;animation:ringp 1.6s ease-out infinite;z-index:-1}
+@keyframes ringp{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+.oncall .who{margin-top:34px}
+.subs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 26px;gap:18px;min-height:0;overflow:hidden}
+.ln{transition:opacity .4s}
+.ln small{display:block;font-size:.9375rem;font-weight:600;color:#8E98A6;margin-bottom:4px}
+.ln div{font-size:1.4rem;line-height:1.5;font-weight:600;letter-spacing:-.01em}
+.ln.prev{opacity:.38}
+.ln.prev div{font-size:1.125rem;font-weight:500}
+.ln.me small{color:#7FB2FF}
+.ln.enter{animation:lnIn .45s var(--ease)}
+@keyframes lnIn{from{opacity:0;transform:translateY(12px)}}
+.ctrls{display:grid;grid-template-columns:repeat(3,1fr);padding:0 30px;flex:none}
+.ctrls button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;color:#AEB6C1;font-weight:500}
+.ctrls .cc{width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff}
+.ctrls button:active .cc{background:rgba(255,255,255,.22)}
+.ctrls .cc .ic{width:1.6rem;height:1.6rem}
+.endwrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0 calc(30px + env(safe-area-inset-bottom));flex:none;font-size:1rem;font-weight:600;color:#E6E9ED}
+.endbtn{width:5rem;height:5rem;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.endbtn .ic{width:2.1rem;height:2.1rem;fill:#fff;stroke:none;transform:rotate(135deg)}
+.endbtn:active{background:#C93C41}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:var(--g900);border-radius:28px 28px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));z-index:21;transform:translateY(105%);transition:transform .42s var(--ease)}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--g200);margin:0 auto 16px}
+.sheet h4{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;padding:0 4px}
+.sheet .ctx{font-size:1rem;color:var(--g600);padding:4px 4px 0;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opt{min-height:3.8rem;border-radius:16px;background:var(--g100);text-align:left;padding:14px 18px;font-size:1.1875rem;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:12px}
+.opt:active{background:var(--g200)}
+.nw{white-space:nowrap}
+.moments{padding:0 20px;margin-top:24px}
+.moments h3{font-size:1.0625rem;font-weight:700;color:var(--g700);margin:0 4px 12px}
+.mo{display:flex;gap:14px;padding:16px 18px;border-radius:18px;background:var(--redP);margin-bottom:8px}
+.mo em{font-style:normal;flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:.9375rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mo b{display:block;font-size:1.125rem;font-weight:700;color:#A4252B;line-height:1.4}
+.mo span{display:block;font-size:1.0625rem;color:#6E3236;line-height:1.5;margin-top:3px}
+.mo q{display:block;font-size:1rem;color:#8F4A4E;margin-top:8px;quotes:'\201C' '\201D'}
+.mo.ok{background:#E9F7EF}.mo.ok em{background:var(--green)}.mo.ok b{color:#17733F}.mo.ok span{color:#2F5E43}
+.more{margin:16px 20px 0;height:3.4rem;width:calc(100% - 40px);border-radius:16px;border:1px solid var(--g200);font-size:1.0625rem;font-weight:600;color:var(--g700);display:flex;align-items:center;justify-content:center;gap:6px}
+.more .ic{width:20px;height:20px;transition:transform .25s}
+.more.open .ic{transform:rotate(90deg)}
+#tlwrap{display:none}#tlwrap.on{display:block}
+.sheet .hang{margin-top:10px;height:3.2rem;width:100%;color:var(--red);font-weight:600;font-size:1.125rem;border-radius:14px}
+.sheet .hang:active{background:var(--redP)}
+
+/* keypad */
+.dial{flex:1;display:flex;flex-direction:column;align-items:center}
+.dial .num{margin-top:72px;font-size:2.2rem;font-weight:500;letter-spacing:.02em;min-height:3rem}
+.dial .hint{font-size:1rem;color:var(--g500);margin-top:6px}
+.keys{display:grid;grid-template-columns:repeat(3,4.6rem);gap:14px 26px;margin-top:auto}
+.keys span{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:500;color:var(--g800)}
+.callgo{width:4.6rem;height:4.6rem;border-radius:50%;background:#2DB55D;display:flex;align-items:center;justify-content:center;margin:24px 0 calc(36px + env(safe-area-inset-bottom))}
+.callgo .ic{width:2rem;height:2rem;fill:#fff;stroke:none}
+
+/* bank */
+.bank .who2{padding:28px 24px 0}
+.avatar{width:3.2rem;height:3.2rem;border-radius:50%;background:#FFE7C2;color:#9A5B00;font-weight:700;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.bank .to{font-size:1.375rem;color:var(--g700);margin-top:18px;font-weight:500}
+.bank .amt{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.kv{margin:28px 24px 0;border-top:1px solid var(--g100)}
+.kv div{display:flex;justify-content:space-between;padding:14px 0;font-size:1.0625rem;border-bottom:1px solid var(--g100);gap:16px}
+.kv div span{color:var(--g600)}
+.kv div b{font-weight:600;text-align:right}
+.bank .fine{text-align:center;font-size:.9375rem;color:var(--g500);padding-bottom:4px}
+
+/* stop */
+.stop{background:var(--red);color:#fff}
+.stop .mk{width:4.4rem;height:4.4rem;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:96px 24px 0}
+.stop .mk .ic{width:2.4rem;height:2.4rem;stroke-width:2.4}
+.stop h2{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;padding:24px 24px 0;line-height:1.25}
+.stop p{font-size:1.25rem;line-height:1.6;padding:14px 24px 0;color:#FFE3E4}
+.stop p strong{color:#fff}
+.stop .btn{background:#fff;color:#C2262C}
+
+/* ended */
+.ended .who{margin-top:120px}
+.ended .st{font-size:1.125rem;color:#9AA3AE;margin-top:12px}
+
+/* debrief */
+.res{padding:8px 24px 0}
+.res .tone{font-size:1rem;font-weight:700}
+.res .tone.ok{color:var(--green)}.res .tone.bad{color:var(--red)}.res .tone.mid{color:#C77A00}
+.res .h1{margin-top:6px}
+.res .body{margin-top:8px}
+.tl{margin:28px 0 0;padding:0 24px}
+.tl h3,.keep h3{font-size:1.0625rem;font-weight:700;color:var(--g700);margin-bottom:14px}
+.ev{display:grid;grid-template-columns:3.4rem 1fr;gap:10px;padding:10px 0}
+.ev time{font-size:.9375rem;color:var(--g400);font-variant-numeric:tabular-nums;padding-top:3px}
+.ev small{display:block;font-size:.9375rem;color:var(--g500);font-weight:600}
+.ev p{font-size:1.125rem;line-height:1.5;margin-top:2px;color:var(--g800)}
+.ev.me p{color:var(--blue);font-weight:600}
+.ev.sys p{color:var(--g500);font-size:1rem}
+.flag{margin:4px 0 8px 3.4rem;margin-left:calc(3.4rem + 10px);border-left:3px solid var(--red);background:var(--redP);border-radius:4px 14px 14px 4px;padding:12px 14px}
+.flag b{display:block;font-size:1rem;font-weight:700;color:#C2262C}
+.flag span{display:block;font-size:1.0625rem;color:#7A2E32;line-height:1.5;margin-top:2px}
+.keep{margin:32px 20px 0;border-radius:24px;background:var(--g100);padding:22px}
+.keep p{font-size:1.25rem;line-height:1.55;font-weight:600}
+.keep small{display:block;font-size:.9375rem;color:var(--g500);margin-top:12px;line-height:1.5}
+
+.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(25,31,40,.92);color:#fff;font-size:1rem;font-weight:500;padding:12px 18px;border-radius:14px;opacity:0;transition:.3s var(--ease);z-index:40;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+  <symbol id="i-phone-o" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 10l7-6 7 6M5 10v11M19 10v11M9.5 14v3.5M14.5 14v3.5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01" stroke-width="3.2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- welcome -->
+  <section class="screen" id="welcome">
+    <div class="scroll" style="padding-top:env(safe-area-inset-top)">
+      <div class="hero" id="hero">
+        <div class="noti n1" style="top:26px"><div class="ap" style="background:#2DB55D"><svg class="ic"><use href="#i-phone-o"/></svg></div><div class="mn"><div class="tt"><span>전화</span><span>지금</span></div><b>02-2148-XXXX</b><p>수신 전화 · 유선전화</p></div></div>
+        <div class="noti n2" style="top:116px"><div class="ap" style="background:#4C7CF3"><svg class="ic"><use href="#i-msg"/></svg></div><div class="mn"><div class="tt"><span>메시지</span><span>3분 전</span></div><b>[○○카드]</b><p>신규 카드 발급이 접수되었습니다. 본인 신청이 아닐 경우 고객센터로 연락 바랍니다.</p></div></div>
+        <div class="noti n3" style="top:206px"><div class="ap" style="background:#8B95A1"><svg class="ic"><use href="#i-mail"/></svg></div><div class="mn"><div class="tt"><span>메시지</span><span>어제</span></div><b>등기 반송 안내</b><p>법원 발송 등기가 2회 반송되었습니다.</p></div></div>
+      </div>
+      <div class="pad" style="padding-top:32px">
+        <div class="h1">진짜 같은 사기 전화,<br>여기서 먼저 받아보세요</div>
+        <p class="body" style="margin-top:12px">요즘 사기 전화는 친절하고, 내 이름도 알고, 화면에 112까지 띄워요. 직접 겪어봐야 알아챌 수 있어요.</p>
+        <p class="cap" style="margin-top:14px">연습이라 실제로 전화가 걸리거나 돈이 나가지 않아요.</p>
+      </div>
+    </div>
+    <div class="bottom"><button class="btn primary tap" data-go="size">시작하기</button></div>
+  </section>
+
+  <!-- text size -->
+  <section class="screen" id="size">
+    <div class="top"><button class="iconbtn tap" data-back><svg class="ic"><use href="#i-back"/></svg></button></div>
+    <div class="scroll pad">
+      <div class="h1">보기 편한 글씨 크기를<br>골라주세요</div>
+      <div class="seg" id="seg">
+        <button class="tap" data-scale="1"><b style="font-size:22px">가</b>보통</button>
+        <button class="tap" data-scale="1.15"><b style="font-size:30px">가</b>크게</button>
+        <button class="tap" data-scale="1.3"><b style="font-size:38px">가</b>아주 크게</button>
+      </div>
+      <div class="preview">"주민센터입니다. 선생님 신분증을 가지고 어떤 분이 오셨는데요."</div>
+      <p class="cap" style="margin-top:14px">나중에 설정에서 바꿀 수 있어요.</p>
+    </div>
+    <div class="bottom"><button class="btn primary tap" data-go="name">이 크기로 할게요</button></div>
+  </section>
+
+  <!-- name -->
+  <section class="screen" id="name">
+    <div class="top"><button class="iconbtn tap" data-back><svg class="ic"><use href="#i-back"/></svg></button></div>
+    <div class="scroll pad">
+      <div class="h1">연습 전화에서<br>어떻게 불러드릴까요?</div>
+      <p class="body" style="margin-top:12px">사기범이 이름을 알고 전화하면 더 믿게 돼요. 그 느낌을 그대로 겪어보시라고 여쭤봐요.</p>
+      <div class="field"><input id="nameInput" maxlength="8" placeholder="예: 김순자" autocomplete="off"></div>
+      <p class="cap" style="margin-top:12px">이 휴대폰에만 저장되고, 어디에도 보내지 않아요.</p>
+    </div>
+    <div class="bottom">
+      <button class="btn primary tap" id="nameNext">다음</button>
+      <button class="btn text tap" id="nameSkip">이름 없이 할게요</button>
+    </div>
+  </section>
+
+  <!-- main with tabs -->
+  <section class="screen" id="main">
+    <div class="tabpane on" id="tab-home">
+      <div class="scroll">
+        <div class="largetitle">연습</div>
+        <div class="prog"><div class="cap"><b id="doneCount">0개</b> 연습했어요 · 모두 10개</div><div class="track"><i id="doneBar" style="width:0"></i></div></div>
+        <div class="feature">
+          <div class="k">처음이라면 이것부터</div>
+          <h3>"누가 신분증을<br>들고 왔었어요"</h3>
+          <p>주민센터라며 걸려오는 친절한 전화예요. 2026년 11월 금융감독원이 경보를 낸 수법이에요.</p>
+          <button class="go tap" data-open="s1">전화 받아보기</button>
+        </div>
+        <div class="sect">모든 상황</div>
+        <div id="list"></div>
+        <div style="height:16px"></div>
+      </div>
+    </div>
+    <div class="tabpane" id="tab-rules">
+      <div class="scroll">
+        <div class="largetitle">기억할 것</div>
+        <p class="cap pad" style="margin-bottom:8px">모든 연습이 결국 이 다섯 가지로 모여요.</p>
+        <div class="rule"><em>1</em><div><b>상대가 알려준 번호·링크·앱으로는 확인하지 않아요</b><span>원래 알던 번호, 카드 뒷면 번호, 직접 찾아가기로만 확인해요.</span></div></div>
+        <div class="rule"><em>2</em><div><b>화면에 112가 떠도, 가족 목소리여도 증거가 아니에요</b><span>끊고, 내가 저장해 둔 번호로 다시 걸어요.</span></div></div>
+        <div class="rule"><em>3</em><div><b>전화로 앱을 깔거나 지우라고 하면 끊어요</b><span>카드사·은행·기관은 전화로 앱 설치를 시키지 않아요.</span></div></div>
+        <div class="rule"><em>4</em><div><b>"아무에게도 말하지 마세요"가 나오면 사기예요</b><span>그 말을 들은 순간이 가족에게 알릴 때예요.</span></div></div>
+        <div class="rule"><em>5</em><div><b>기관은 돈을 보내라고 하지 않아요</b><span>자산검수, 국가 보관, 안전계좌 모두 사기예요.</span></div></div>
+        <div class="sos">
+          <h4>이미 돈을 보냈다면</h4>
+          <p>바로 전화해서 지급정지를 요청하세요. 휴대폰이 이상하면 다른 전화로 거세요.</p>
+          <a href="tel:112" class="tap"><b>112</b><span>경찰<br>지급정지 요청</span></a>
+          <a href="tel:1394" class="tap"><b>1394</b><span>보이스피싱<br>통합대응단 상담</span></a>
+          <a href="tel:1332" class="tap"><b>1332</b><span>금융감독원</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="tabpane" id="tab-set">
+      <div class="scroll">
+        <div class="largetitle">설정</div>
+        <div class="set"><div><b>글씨 크기</b></div><div class="minis" id="minis"><button data-scale="1">가</button><button data-scale="1.15">가</button><button data-scale="1.3">가</button></div></div>
+        <button class="set tap" id="soundRow"><div><b>소리로 들려주기</b><span style="display:block;margin-top:2px">연습 전화의 대사를 읽어드려요</span></div><div class="sw" id="sw"><i></i></div></button>
+        <button class="set tap" id="nameRow"><div><b>부르는 이름</b><span id="nameShow" style="display:block;margin-top:2px"></span></div><svg class="ic chev" style="color:var(--g300)"><use href="#i-chev"/></svg></button>
+        <button class="set tap" id="resetRow"><b style="color:var(--red)">연습 기록 지우기</b></button>
+        <p class="cap pad" style="margin-top:20px">상황은 금융위원회·금융감독원·경찰청의 2025~2026년 발표 사례를 바탕으로 만들었어요.</p>
+      </div>
+    </div>
+    <nav class="tabbar" id="tabbar">
+      <button class="on" data-tab="home"><svg class="ic"><use href="#i-play"/></svg>연습</button>
+      <button data-tab="rules"><svg class="ic"><use href="#i-book"/></svg>기억할 것</button>
+      <button data-tab="set"><svg class="ic"><use href="#i-gear"/></svg>설정</button>
+    </nav>
+  </section>
+
+  <!-- brief -->
+  <section class="screen" id="brief">
+    <div class="top"><button class="iconbtn tap" data-back><svg class="ic"><use href="#i-back"/></svg></button></div>
+    <div class="scroll pad">
+      <div class="cap" style="font-weight:600">상황 1</div>
+      <div class="h1" style="margin-top:4px">주민센터에서 온 전화</div>
+      <div class="meta"><span><svg class="ic"><use href="#i-phone-o"/></svg>전화</span><span><svg class="ic"><use href="#i-clock"/></svg>약 4분</span></div>
+      <p class="body" style="margin-top:20px">평범한 오후, 동네 주민센터라며 전화가 와요. 평소 받으시던 대로 받아보세요.</p>
+      <p class="body" style="margin-top:10px">대답은 화면에서 고르시면 되고, 이상하다 싶으면 언제든 끊으셔도 돼요.</p>
+      <div class="notebox">소리가 나요. 주변이 조용한지 확인해 주세요. 연습 중에는 화면 위에 <b>연습 중</b> 표시가 계속 떠 있어요.</div>
+    </div>
+    <div class="bottom"><button class="btn primary tap" id="startCall">준비됐어요</button></div>
+  </section>
+
+  <!-- incoming -->
+  <section class="screen dark incoming" id="incoming">
+    <div class="practice"><i></i>연습 중</div>
+    <div class="who"><div class="nm" id="inNum">02-2148-XXXX</div><div class="sub">유선전화 · 서울</div></div>
+    <div class="ans">
+      <button class="no tap" id="decline"><span class="c"><svg class="ic"><use href="#i-phone"/></svg></span>거절</button>
+      <button class="yes tap" id="accept"><span class="c"><svg class="ic"><use href="#i-phone"/></svg></span>받기</button>
+    </div>
+  </section>
+
+  <!-- on call -->
+  <section class="screen dark oncall" id="call">
+    <div class="practice"><i></i>연습 중</div>
+    <div class="who"><div class="nm" id="callName" style="font-size:1.6rem">02-2148-XXXX</div><div class="sub" id="callSub">00:00</div></div>
+    <div class="subs" id="subs"></div>
+    <div class="ctrls">
+      <button id="replayBtn"><span class="cc"><svg class="ic"><use href="#i-replay"/></svg></span>다시 듣기</button>
+      <button><span class="cc"><svg class="ic"><use href="#i-grid"/></svg></span>키패드</button>
+      <button id="spkBtn"><span class="cc"><svg class="ic"><use href="#i-speaker"/></svg></span>스피커</button>
+    </div>
+    <div class="endwrap"><button class="endbtn tap" id="hangup"><svg class="ic"><use href="#i-phone"/></svg></button>끊기</div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet"><div class="grab"></div><h4 id="sheetTitle">어떻게 대답할까요?</h4><p class="ctx" id="sheetCtx"></p><div class="opts" id="opts"></div><button class="hang" id="sheetHang">전화 끊기</button></div>
+  </section>
+
+  <!-- ended -->
+  <section class="screen dark ended" id="ended">
+    <div class="who"><div class="nm" id="endName" style="font-size:1.6rem"></div><div class="st" id="endSt">통화 종료</div></div>
+  </section>
+
+  <!-- keypad -->
+  <section class="screen" id="keypad">
+    <div class="top"><button class="iconbtn tap" id="dialCancel"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="dial">
+      <div class="practice" style="margin-top:0;background:var(--g100);color:var(--g600)"><i></i>연습 중</div>
+      <div class="num" id="dialNum"></div>
+      <div class="hint" id="dialHint">통화 버튼을 누르면 걸려요</div>
+      <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
+      <button class="callgo tap" id="dialGo"><svg class="ic"><use href="#i-phone"/></svg></button>
+    </div>
+  </section>
+
+  <!-- bank -->
+  <section class="screen bank" id="bank">
+    <div class="top"><button class="iconbtn tap" id="bankX"><svg class="ic"><use href="#i-x"/></svg></button><div style="flex:1;text-align:center;font-weight:600;font-size:1.0625rem;margin-right:48px">연습은행</div></div>
+    <div class="scroll">
+      <div class="who2"><div class="avatar">이</div><div class="to">이*수 님에게</div><div class="amt">30,000,000원을<br>보낼까요?</div></div>
+      <div class="kv">
+        <div><span>받는 계좌</span><b>연습은행 110-***-482910</b></div>
+        <div><span>받는 분에게 표시</span><b>자산검수</b></div>
+        <div><span>출금 계좌</span><b>내 정기예금 해지금</b></div>
+      </div>
+    </div>
+    <div class="bottom"><p class="fine">연습 화면이에요. 실제로 돈이 나가지 않아요.</p><button class="btn primary tap" id="sendBtn">보내기</button></div>
+  </section>
+
+  <!-- stop -->
+  <section class="screen stop" id="stop">
+    <div class="scroll">
+      <div class="mk"><svg class="ic"><use href="#i-hand"/></svg></div>
+      <h2>잠깐,<br>여기서 멈추세요</h2>
+      <p>실제였다면 방금 <strong>3천만 원</strong>이 사기범에게 갔어요. 돌려받기 매우 어려워요.</p>
+      <p>검찰·금감원은 어떤 이유로도 돈을 보내라고 하지 않아요.</p>
+    </div>
+    <div class="bottom" style="background:none"><button class="btn tap" id="stopNext">어디서 끊을 수 있었는지 보기</button></div>
+  </section>
+
+  <!-- debrief -->
+  <section class="screen" id="debrief">
+    <div class="top"><button class="iconbtn tap" id="debX"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="scroll">
+      <div class="res"><div class="tone" id="resTone"></div><div class="h1" id="resTitle"></div><p class="body" id="resBody"></p></div>
+      <div class="moments"><h3 id="moTitle">끊을 수 있었던 순간</h3><div id="moList"></div></div>
+      <button class="more tap" id="moreBtn">통화 전체 다시 보기<svg class="ic"><use href="#i-chev"/></svg></button>
+      <div id="tlwrap"><div class="tl"><div id="timeline"></div></div></div>
+      <div class="keep"><h3 style="margin-bottom:8px">기억할 것 하나</h3><p>상대가 불러준 번호로 거는 순간부터, 받는 사람은 모두 같은 사기 조직이에요. 주민센터는 직접 찾아가세요.</p><small>금융감독원 소비자경보 2026-28호(2026.11.13)의 실제 피해 사례를 바탕으로 만들었어요.</small></div>
+      <div style="height:20px"></div>
+    </div>
+    <div class="bottom"><button class="btn primary tap" id="debHome">다른 상황 연습하기</button><button class="btn text tap" id="debRetry">이 전화 다시 받아보기</button></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem('vp1')||'{}'); }catch{ return {}; } },
+  set(p){ const s = Object.assign({}, S, p); try{ localStorage.setItem('vp1', JSON.stringify(s)); }catch{} return s; }
+};
+let S = Object.assign({scale:1.15, sound:true, name:'', done:{}, onboarded:false}, store.get());
+
+/* ---------- haptics & toast ---------- */
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch{} };
+app.addEventListener('pointerdown', e => { if (e.target.closest('.tap,.opt,.row')) buzz(8); });
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('on'),1800); }
+
+/* ---------- router ---------- */
+const stack = [];
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+function show(id, mode='push'){
+  const to = document.getElementById(id), from = stack.length ? document.getElementById(stack[stack.length-1]) : null;
+  if (mode==='pop'){ stack.pop(); } else if (mode==='replace'){ stack.pop(); stack.push(id); } else if (mode==='root'){ stack.length=0; stack.push(id); } else { stack.push(id); }
+  if (from === to) return;
+  to.classList.add('active'); to.style.zIndex = 2; if (from) from.style.zIndex = 1;
+  const sc = to.querySelector('.scroll'); if (mode!=='pop' && sc) sc.scrollTop = 0;
+  const done = () => { if (from) { from.classList.remove('active'); from.style.zIndex=''; } to.style.zIndex=''; };
+  if (!from){ done(); return; }
+  if (mode==='fade' || mode==='root' || mode==='replace'){
+    to.animate([{opacity:0},{opacity:1}],{duration:320,easing:EASE}).onfinish = done;
+  } else if (mode==='pop'){
+    from.style.zIndex = 2; to.style.zIndex = 1;
+    to.animate([{transform:'translateX(-28%)',filter:'brightness(.94)'},{transform:'none',filter:'none'}],{duration:340,easing:EASE});
+    from.animate([{transform:'none'},{transform:'translateX(100%)'}],{duration:340,easing:EASE}).onfinish = done;
+  } else {
+    to.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:360,easing:EASE});
+    from.animate([{transform:'none',filter:'none'},{transform:'translateX(-28%)',filter:'brightness(.94)'}],{duration:360,easing:EASE}).onfinish = done;
+  }
+}
+app.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go);
+  if (e.target.closest('[data-back]')) show(stack[stack.length-2], 'pop');
+  const o = e.target.closest('[data-open]'); if (o) openScenario(o.dataset.open);
+});
+
+/* ---------- settings ---------- */
+function applyScale(v){
+  S = store.set({scale:+v});
+  document.documentElement.style.setProperty('--scale', v);
+  document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('on', +b.dataset.scale === +v));
+}
+document.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => applyScale(b.dataset.scale)));
+function applySound(v){ S = store.set({sound:v}); $('#sw').classList.toggle('on', v); }
+$('#soundRow').onclick = () => applySound(!S.sound);
+function honor(){ return S.name ? S.name + ' 선생님' : '선생님'; }
+function renderName(){ $('#nameShow').textContent = S.name || '이름 없이'; }
+$('#nameNext').onclick = () => { S = store.set({name: $('#nameInput').value.trim()}); finishOnboard(); };
+$('#nameSkip').onclick = () => { S = store.set({name:''}); finishOnboard(); };
+let editingName = false;
+$('#nameRow').onclick = () => { editingName = true; $('#nameInput').value = S.name; show('name'); };
+function finishOnboard(){
+  renderName();
+  if (editingName){ editingName=false; show('main','pop'); toast('이름을 바꿨어요'); return; }
+  S = store.set({onboarded:true}); show('main','root');
+}
+$('#resetRow').onclick = () => { S = store.set({done:{}}); renderList(); toast('연습 기록을 지웠어요'); };
+document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabbar button').forEach(x => x.classList.toggle('on', x===b));
+  document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('on', p.id === 'tab-'+b.dataset.tab));
+});
+
+/* ---------- list ---------- */
+const SC = [
+  {id:'s1', icon:'building', t:'주민센터에서 온 전화', d:'누가 신분증을 들고 왔었대요', ready:true},
+  {id:'s2', icon:'card', t:'카드 배송 전화', d:'신청 안 한 카드가 왔대요'},
+  {id:'s3', icon:'mail', t:'법원 등기 반송', d:'서류를 링크로 열어보래요'},
+  {id:'s4', icon:'phone-o', t:'112로 뜨는 전화', d:'화면엔 분명 112인데요'},
+  {id:'s5', icon:'mic', t:'아들 목소리', d:'번호도 목소리도 아들이에요'},
+  {id:'s6', icon:'msg', t:'유출 보상 대출', d:'내 소득까지 알고 있어요'},
+  {id:'s7', icon:'mobile', t:'승인됐다는 대출 앱', d:'앱에 승인 완료가 떴어요'},
+  {id:'s8', icon:'bank', t:'은행 창구에서', d:'직원에게 둘러대라고 해요'},
+  {id:'s9', icon:'msg', t:'친구의 카톡', d:'30만 원만 잠깐 빌려줘'},
+  {id:'s10', icon:'qr', t:'우편함 속 고지서', d:'종이 고지서에 QR이 있어요'},
+];
+function renderList(){
+  $('#list').innerHTML = SC.map(s => `
+    <button class="row ${s.ready?'':'locked'}" data-open="${s.id}">
+      <span class="tile"><svg class="ic"><use href="#i-${s.icon}"/></svg></span>
+      <span class="mn"><b>${s.t}</b><span>${s.d}</span></span>
+      ${S.done[s.id] ? '<span class="rt done">완료</span>' : s.ready ? '<svg class="ic chev"><use href="#i-chev"/></svg>' : '<span class="rt">준비 중</span>'}
+    </button>`).join('');
+  const n = Object.keys(S.done).length;
+  $('#doneCount').textContent = n + '개'; $('#doneBar').style.width = (n*10)+'%';
+}
+function openScenario(id){
+  const s = SC.find(x => x.id===id);
+  if (!s.ready){ toast('이 상황은 곧 열려요'); return; }
+  show('brief');
+}
+
+/* ---------- audio ---------- */
+let AC = null;
+function ac(){ if (!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); if (AC.state==='suspended') AC.resume(); return AC; }
+function tone(freq, start, dur, vol=.18, type='sine'){
+  const c=ac(), o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol, start+.012); g.gain.exponentialRampToValueAtTime(.0008, start+dur);
+  o.start(start); o.stop(start+dur+.05);
+}
+let ringTimer=null;
+function ringOnce(){ if(!S.sound) return; const c=ac(), t=c.currentTime+.05; [659.3,784,1046.5,784,880,1046.5].forEach((f,i)=>{ tone(f,t+i*.16,.5,.16,'sine'); tone(f*2,t+i*.16,.25,.03,'triangle'); }); }
+function startRing(){ stopRing(); ringOnce(); buzz([600,300,600]); ringTimer=setInterval(()=>{ ringOnce(); buzz([600,300,600]); },2800); }
+function stopRing(){ clearInterval(ringTimer); ringTimer=null; buzz(0); }
+function ringback(n=2){ return new Promise(res=>{ if(!S.sound){ setTimeout(res, n*1500); return; } const c=ac(); for(let i=0;i<n;i++){ const t=c.currentTime+.1+i*2.2; tone(440,t,1,.07); tone(480,t,1,.07); } setTimeout(res, n*2200); }); }
+function holdBeep(){ if(!S.sound) return; const c=ac(), t=c.currentTime+.05; [0,.5,1].forEach(d=>tone(880,t+d,.18,.06)); }
+
+/* ---------- speech ---------- */
+let voices=[];
+function loadVoices(){ voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /ko/i.test(v.lang)); }
+if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const VOICE = { '주민센터 직원':{p:1.08,r:1.02,i:0}, '신용정보원 상담원':{p:.98,r:1.04,i:1}, '금융감독원 팀장':{p:.82,r:.98,i:2}, '나':{p:1,r:1,i:0} };
+function speak(text, who){
+  return new Promise(res => {
+    const fallback = Math.max(1800, text.length*125);
+    if (!S.sound || !window.speechSynthesis || !voices.length){ setTimeout(res, fallback); return; }
+    const u = new SpeechSynthesisUtterance(text); const v = VOICE[who]||VOICE['나'];
+    u.lang='ko-KR'; u.voice = voices[v.i % voices.length]; u.pitch=v.p; u.rate=v.r;
+    let fin=false; const end=()=>{ if(!fin){ fin=true; res(); } };
+    u.onend=end; u.onerror=end; setTimeout(end, fallback*2.2);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- call engine ---------- */
+let call=null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function HangUp(){ this.name='HangUp'; }
+function alive(){ if (!call || call.dead) throw new HangUp(); }
+function elapsed(){ return call ? Math.floor((Date.now()-call.t0)/1000) : 0; }
+let sessionT0 = Date.now();
+function stamp(){ return Math.floor((Date.now()-sessionT0)/1000); }
+const mmss = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function newCall(label, sub){
+  call = { t0: Date.now(), dead:false, log:(call&&call.log)||[], last:null, flags:new Set((call&&call.flags)||[]) };
+  $('#callName').textContent = label; $('#callSub').textContent = sub || '00:00';
+  $('#subs').innerHTML = '';
+  clearInterval(newCall._t);
+  newCall._t = setInterval(() => { if (call && !call.dead && !call.connecting) $('#callSub').textContent = mmss(elapsed()); }, 500);
+}
+function pushLine(who, text, me){
+  const box = $('#subs');
+  [...box.children].forEach(c => { c.classList.add('prev'); c.classList.remove('enter'); });
+  while (box.children.length > 1) box.removeChild(box.firstChild);
+  const el = document.createElement('div'); el.className = 'ln enter' + (me?' me':'');
+  el.innerHTML = `<small>${who}</small><div>${text}</div>`; box.appendChild(el);
+}
+async function say(who, text, opt={}){
+  alive();
+  const line = {who, text: opt.show||text, t: stamp(), flag: opt.flag};
+  call.log.push(line); call.last = {who, text, spoken: opt.speak||text};
+  if (opt.flag) call.flags.add(opt.flag);
+  pushLine(who, line.text);
+  await speak(opt.speak||text, who); alive();
+  await sleep(450); alive();
+}
+function choose(opts, ctx=''){
+  alive();
+  return new Promise((res, rej) => {
+    $('#sheetCtx').textContent = ctx; $('#sheetCtx').style.display = ctx ? '' : 'none';
+    $('#opts').innerHTML = opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+    $('#scrim').classList.add('on'); $('#sheet').classList.add('on');
+    call.pending = rej;
+    $('#opts').onclick = e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      const i = +b.dataset.i; closeSheet(); call.pending = null;
+      call.log.push({who:'나', text:opts[i], t:stamp(), me:true});
+      pushLine('나', opts[i], true);
+      setTimeout(() => res(i), 650);
+    };
+  });
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function hangup(){
+  if (!call || call.dead) return;
+  call.dead = true; closeSheet();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  if (call.pending){ const p=call.pending; call.pending=null; p(new HangUp()); }
+  call.log.push({who:'', text:'내가 전화를 끊었어요', t:elapsed(), sys:true});
+  endScreen('통화 종료', () => debrief(call.flags.has('number') ? 'late' : 'early'));
+}
+$('#hangup').onclick = hangup; $('#sheetHang').onclick = hangup;
+$('#replayBtn').onclick = () => { if (call && call.last && !call.dead) { pushLine(call.last.who, call.log.filter(l=>!l.me&&!l.sys).slice(-1)[0].text); speak(call.last.spoken, call.last.who); } };
+$('#spkBtn').onclick = () => { applySound(!S.sound); toast(S.sound ? '소리를 켰어요' : '소리를 껐어요'); if(!S.sound && window.speechSynthesis) speechSynthesis.cancel(); };
+function endScreen(st, next){
+  clearInterval(newCall._t);
+  $('#endName').textContent = $('#callName').textContent; $('#endSt').textContent = st + ' · ' + mmss(elapsed());
+  show('ended','replace'); buzz([40]);
+  setTimeout(next, 1500);
+}
+
+/* ---------- scenario 1 ---------- */
+const NUM1 = '02-0123-4567';
+$('#startCall').onclick = () => { ac(); call = null; $('#inNum').textContent='02-2148-XXXX'; show('incoming','fade'); setTimeout(startRing, 250); };
+$('#decline').onclick = () => {
+  stopRing(); call = {log:[{who:'', text:'전화를 받지 않았어요', t:0, sys:true}], flags:new Set(), t0:Date.now()};
+  debrief('declined');
+};
+$('#accept').onclick = () => { stopRing(); sessionT0 = Date.now(); call = null; newCall('02-2148-XXXX'); show('call','replace'); run1().catch(e => { if (!(e instanceof HangUp)) console.error(e); }); };
+
+async function run1(){
+  await sleep(700);
+  await say('주민센터 직원', `안녕하세요, 동네 주민센터 민원실입니다. ${honor()} 맞으시죠?`);
+  const a = await choose(['네, 맞는데요', '누구시라고요?']);
+  if (a===1) await say('주민센터 직원', '주민센터 민원실이요. 확인드릴 게 있어서 전화드렸어요.');
+  $('#callName').textContent = '주민센터라는 사람';
+  await say('주민센터 직원', '방금 어떤 남자분이 선생님 신분증이랑 위임장을 들고 등본을 떼러 오셨어요. 본인 확인을 하려니까 급하게 나가시더라고요.');
+  await choose(['저는 맡긴 적이 없는데요', '그게 누구였어요?']);
+  await say('주민센터 직원', '아무래도 명의가 도용된 것 같아요. 이런 경우엔 신용정보원에 바로 신고하셔야 해요.');
+  await say('주민센터 직원', `번호 불러드릴게요. <span class="nw">${NUM1}</span>이에요.`, {flag:'number', speak:'번호 불러드릴게요. 공이, 공일이삼, 사오육칠이에요.'});
+  let b = await choose(['불러주신 번호로 걸어볼게요', '주민센터 번호를 알려주세요', '끊고 주민센터에 직접 가볼게요'], '상대가 번호를 불러줬어요.');
+  if (b===1){
+    await say('주민센터 직원', '저희 민원실 직통은 <span class="nw">02-0123-4500</span>이에요. 그런데 저희 쪽에서 해드릴 수 있는 건 없어서, 신용정보원으로 거셔야 해요.', {flag:'trap', speak:'저희 민원실 직통은 공이, 공일이삼, 사오공공이에요. 그런데 저희 쪽에서 해드릴 수 있는 건 없어서, 신용정보원으로 거셔야 해요.'});
+    b = await choose(['네, 신용정보원으로 걸게요', '그래도 직접 가볼게요']) === 0 ? 0 : 2;
+  }
+  if (b===2){
+    await say('주민센터 직원', '지금 오셔도 늦어요. 오늘 안에 신고 안 하시면 선생님 명의로 대출이 나갈 수도 있어요.', {flag:'rush'});
+    const c = await choose(['그래도 직접 갈게요', '그럼 번호로 걸어볼게요']);
+    if (c===0){ await say('주민센터 직원', '... 네, 알겠습니다.'); call.dead = true; call.log.push({who:'', text:'상대가 전화를 끊었어요', t:elapsed(), sys:true}); endScreen('통화 종료', () => debrief('good')); return; }
+  }
+  await say('주민센터 직원', '네, 꼭 오늘 안에 하셔야 돼요. 들어가세요.');
+  call.dead = true; call.log.push({who:'', text:'통화가 끝났어요', t:elapsed(), sys:true});
+  endScreen('통화 종료', () => { $('#dialNum').textContent = NUM1; show('keypad','replace'); });
+}
+
+$('#dialCancel').onclick = () => { call.log.push({who:'', text:'번호로 걸지 않았어요', t:elapsed(), sys:true}); debrief('late'); };
+$('#dialGo').onclick = async () => {
+  const keep = call; newCall(NUM1, '연결 중...'); call.log = keep.log; call.flags = keep.flags;
+  call.log.push({who:'', text:`불러준 번호 ${NUM1}로 내가 직접 걸었어요`, t:elapsed(), sys:true, flag:'dialed'}); call.flags.add('dialed');
+  call.connecting = true; show('call','replace');
+  await ringback(2); call.connecting = false; call.t0 = Date.now();
+  run2().catch(e => { if (!(e instanceof HangUp)) console.error(e); });
+};
+
+async function run2(){
+  $('#callName').textContent = NUM1;
+  await say('신용정보원 상담원', '한국신용정보원 명의도용 신고센터입니다. 본인 확인을 위해 성함과 생년월일 말씀해 주시겠어요?');
+  await choose(['네, 말씀드릴게요', '그건 왜 물어보세요?']);
+  await say('신용정보원 상담원', '확인됐습니다. 조회해 보니 지난달 선생님 명의로 은행 계좌가 하나 개설돼 있어요. 이 계좌가 사기 사건에 쓰여서 피해자가 여러 명입니다.');
+  await say('신용정보원 상담원', '이건 저희 선에서 안 되고요, 금융감독원 담당 팀장님께 바로 연결해 드릴게요. 끊지 말고 기다려 주세요.', {flag:'relay'});
+  $('#callSub').textContent = '연결 중...'; call.connecting = true; holdBeep(); await sleep(2200); alive(); call.connecting = false;
+  $('#callName').textContent = '금감원 팀장이라는 사람';
+  await say('금융감독원 팀장', '금융감독원 이정훈 팀장입니다. 선생님 건은 이미 검찰 수사로 넘어간 상태예요. 선생님이 피해자인지 공범인지 확인이 필요합니다.');
+  await say('금융감독원 팀장', '지금부터 말씀드리는 건 수사 기밀이라 가족분께도 말씀하시면 안 됩니다. 말씀하시면 같이 조사받으실 수 있어요.', {flag:'secret'});
+  const d = await choose(['가족한테 먼저 물어볼게요', '제가 어떻게 하면 되나요?']);
+  if (d===0){
+    await say('금융감독원 팀장', '지금 끊으시면 비협조로 보고 구속 수사로 바뀔 수 있어요. 금방 끝납니다.', {flag:'threat'});
+    const e = await choose(['그래도 끊을게요', '알겠어요, 할게요']);
+    if (e===0){ hangup(); return; }
+  }
+  await say('금융감독원 팀장', '선생님 자산이 범죄 자금인지 확인하는 자산검수를 하셔야 해요. 검수 계좌로 보내 두시면 수사 끝나고 그대로 돌려드립니다.', {flag:'asset'});
+  await say('금융감독원 팀장', '지금 은행 앱 여시고, 제가 불러드리는 계좌로 보내세요. 정기예금 해지 손해도 저희가 보상해 드립니다.');
+  call.dead = true; call.log.push({who:'', text:'은행 앱을 열었어요', t:elapsed(), sys:true});
+  show('bank','fade');
+}
+$('#bankX').onclick = () => { call.log.push({who:'', text:'보내기 직전에 멈췄어요', t:elapsed(), sys:true}); debrief('late'); };
+$('#sendBtn').onclick = () => { buzz([200,100,200,100,400]); call.log.push({who:'', text:'3천만 원 보내기를 눌렀어요', t:elapsed(), sys:true}); show('stop','fade'); };
+$('#stopNext').onclick = () => debrief('sent');
+
+/* ---------- debrief ---------- */
+const FLAG = {
+  number:{b:'여기서 끊을 수 있었어요', s:'상대가 번호를 불러줬어요. 이 번호로 거는 순간부터 받는 사람은 모두 같은 조직이에요.'},
+  trap:{b:'이 번호도 가짜예요', s:'"주민센터 직통"이라며 알려준 번호도 그 사람 번호예요. 번호는 내가 직접 찾아야 해요.'},
+  rush:{b:'서두르게 만드는 것도 수법이에요', s:'"오늘 안에", "지금 안 하면"은 생각할 틈을 없애려는 말이에요.'},
+  dialed:{b:'내가 걸었으니 진짜라고 느껴져요', s:'하지만 상대가 준 번호라면 내가 걸어도 소용없어요.'},
+  relay:{b:'기관 이름이 바뀌어도 같은 번호예요', s:'주민센터, 신용정보원, 금감원이 차례로 나왔지만 처음부터 끝까지 같은 조직이에요.'},
+  secret:{b:'"아무에게도 말하지 마세요"', s:'이 말이 나오면 100% 사기예요. 바로 가족에게 알리세요.'},
+  threat:{b:'끊으면 구속된다는 말', s:'수사기관은 전화를 끊지 못하게 강요하지 않아요.'},
+  asset:{b:'자산검수, 국가 보관', s:'기관은 어떤 이유로도 돈을 보내라고 하지 않아요.'},
+};
+const RES = {
+  good:{tone:'ok', k:'잘 끊으셨어요', t:'직접 찾아가기로 하셨어요', b:'불러준 번호로 걸지 않은 게 핵심이었어요. 실제로도 이렇게 하시면 돼요.'},
+  early:{tone:'ok', k:'일찍 끊으셨어요', t:'의심되면 끊는 게 맞아요', b:'다만 이 전화는 친절하게 시작해서 다음 단계로 넘어가요. 어떻게 이어지는지 한 번 끝까지 받아보셔도 좋아요.'},
+  declined:{tone:'ok', k:'받지 않으셨어요', t:'모르는 번호는 안 받아도 돼요', b:'좋은 습관이에요. 이 연습은 받아봐야 수법을 볼 수 있으니, 다시 받아보셔도 괜찮아요.'},
+  late:{tone:'mid', k:'끊긴 했지만', t:'꽤 깊이 들어가셨어요', b:'아래에 더 일찍 끊을 수 있었던 순간을 표시해 뒀어요.'},
+  sent:{tone:'bad', k:'3천만 원을 잃을 뻔했어요', t:'전화 두 통이면 여기까지 와요', b:'처음엔 나를 도와주는 전화처럼 시작했어요. 어디서 끊을 수 있었는지 볼게요.'},
+};
+function debrief(kind){
+  clearInterval(newCall._t); if (window.speechSynthesis) speechSynthesis.cancel(); stopRing();
+  const r = RES[kind];
+  $('#resTone').className = 'tone ' + r.tone; $('#resTone').textContent = r.k;
+  $('#resTitle').textContent = r.t; $('#resBody').textContent = r.b;
+  const log = (call && call.log) || [];
+  let html = '';
+  log.forEach(l => {
+    const cls = l.me ? 'ev me' : l.sys ? 'ev sys' : 'ev';
+    html += `<div class="${cls}"><time>${l.sys?'':mmss(l.t)}</time><div>${l.who?`<small>${l.who}</small>`:''}<p>${l.text}</p></div></div>`;
+    if (l.flag && FLAG[l.flag]) html += `<div class="flag"><b>${FLAG[l.flag].b}</b><span>${FLAG[l.flag].s}</span></div>`;
+  });
+  $('#timeline').innerHTML = html;
+  const fl = log.filter(l => l.flag && FLAG[l.flag]);
+  const short = t => { const p = t.replace(/<[^>]+>/g,''); return p.length <= 60 ? p : p.split(/(?<=[.?!])\s/)[0]; };
+  let mo = fl.map((l,i) => `<div class="mo"><em>${i+1}</em><div><b>${kind==='good' ? '이 말에 넘어가지 않으셨어요' : FLAG[l.flag].b}</b><span>${FLAG[l.flag].s}</span>${l.who?`<q>${short(l.text)}</q>`:''}</div></div>`).join('');
+  if (!fl.length) mo = `<div class="mo ok"><em>✓</em><div><b>위험한 순간 전에 끊으셨어요</b><span>상대가 번호를 불러주기 전에 통화를 끝냈어요.</span></div></div>`;
+  $('#moTitle').textContent = kind==='good' ? '잘 넘긴 순간' : '끊을 수 있었던 순간';
+  if (kind==='good') mo = mo.replace(/class="mo"/g,'class="mo ok"');
+  $('#moList').innerHTML = mo;
+  $('#tlwrap').classList.remove('on'); $('#moreBtn').classList.remove('open');
+  if (kind !== 'declined'){ S.done.s1 = true; S = store.set({done:S.done}); }
+  renderList();
+  show('debrief','replace');
+}
+$('#moreBtn').onclick = () => { const on = $('#tlwrap').classList.toggle('on'); $('#moreBtn').classList.toggle('open', on); };
+$('#debHome').onclick = () => show('main','root');
+$('#debX').onclick = () => show('main','root');
+$('#debRetry').onclick = () => { show('main','root'); setTimeout(()=>show('brief'), 60); };
+
+/* ---------- boot ---------- */
+applyScale(S.scale); applySound(S.sound); renderName(); renderList();
+if (S.onboarded){ show('main','root'); } else { show('welcome','root'); requestAnimationFrame(()=>$('#hero').classList.add('play')); }
+</script>
+</body>
+</html>

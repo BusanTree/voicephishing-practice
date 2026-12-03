@@ -55,7 +55,8 @@
   // 대사 재생. 소리를 끈 경우나 파일이 없으면 글자 수로 시간을 잡는다.
   A.play = (id, opt = {}) => {
     A.stopLine();
-    const fallbackMs = Math.max(1600, (opt.text || '').length * 95);
+    // 소리를 끈 때는 자막을 읽을 시간(글자당 0.15초)을 둔다
+    const fallbackMs = VP.S.sound ? Math.max(1600, (opt.text || '').length * 95) : Math.max(2400, (opt.text || '').length * 150);
     let resolve; const done = new Promise(r => resolve = r);
     const fin = () => { if (current && current.done === done) current = null; resolve(); };
     if (!VP.S.sound) { const t = setTimeout(fin, fallbackMs); current = { stop: () => { clearTimeout(t); fin(); }, done }; return { done, ms: fallbackMs }; }

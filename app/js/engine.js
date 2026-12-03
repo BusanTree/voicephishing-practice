@@ -21,6 +21,9 @@
       this.t0 = Date.now(); this.talk = null; this.call = null; this.finished = false; this.callCount = 0;
       this.resetAbort();
       U.onBack = () => this.askQuit();
+      // 화면이 다시 켜지면 화면 꺼짐 방지를 다시 건다
+      this._vis = () => { if (document.visibilityState === 'visible' && !this.finished && this._wl === null) this.wake(); };
+      document.addEventListener('visibilitychange', this._vis);
     }
     resetAbort() { this.hung = false; this._abort = new Promise((_, rej) => { this._rej = rej; }); this._abort.catch(() => { }); }
     race(p) { return Promise.race([p, this._abort]); }
@@ -38,8 +41,8 @@
       if (i === 1) this.quit();
     }
     quit() { if (this.finished) return; this.stopAll(); this.finished = true; U.onBack = null; this._rej(new Quit()); VP.app.home(); }
-    stopAll() { A.stopLine(); A.stopRing(); clearInterval(this._timer); this.releaseWake(); }
-    async wake() { try { if (navigator.wakeLock && !this._wl) this._wl = await navigator.wakeLock.request('screen'); } catch (e) { } }
+    stopAll() { A.stopLine(); A.stopRing(); clearInterval(this._timer); this.releaseWake(); document.removeEventListener('visibilitychange', this._vis); }
+    async wake() { try { if (navigator.wakeLock && !this._wl) { this._wl = await navigator.wakeLock.request('screen'); this._wl.addEventListener('release', () => { this._wl = null; }); } } catch (e) { } }
     releaseWake() { try { this._wl && this._wl.release(); } catch (e) { } this._wl = null; }
 
     /* ---------- 이야기 카드 ---------- */
@@ -92,7 +95,8 @@
       return talk;
     }
     connected() { if (this.call) { this.call.connecting = false; this.call.start = Date.now(); } }
-    rename(name) { if (this.talk) this.talk.setName(name); if (this.call) this.call.name = name; }
+    // 상대가 스스로 밝힌 신분. 진짜 폰처럼 통화 화면에는 번호만 두고(힌트가 되지 않게), 기록에만 남긴다
+    rename(name) { if (this.call) this.call.alias = name; }
     sub(t) { if (this.talk) this.talk.setSub(t); }
 
     // 통화 화면과 은행 창구 장면이 함께 쓰는 '말하는 화면'
@@ -121,7 +125,7 @@
           caps.style.paddingBottom = Math.max(12, overlap + 12) + 'px';
         },
         answers(opts, title = '대답하기') {
-          panel.innerHTML = `<h4>${title}</h4>${opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join('')}${type === 'call' ? '<button class="o hg" data-hang>전화 끊기</button>' : ''}`;
+          panel.innerHTML = `<h4>${title}</h4>${U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join('')}${type === 'call' ? '<button class="o hg" data-hang>전화 끊기</button>' : ''}`;
           panel.classList.add('on'); A.vibrate(10); talk.lift(true);
           return new Promise(res => {
             panel.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { panel.classList.remove('on'); talk.lift(false); res(+b.dataset.i); });
@@ -132,7 +136,10 @@
       };
       const end = el.querySelector('[data-end]'); if (end) end.onclick = () => this.hangup();
       const rp = el.querySelector('[data-replay]');
-      if (rp) rp.onclick = () => { const l = [...this.log].reverse().find(x => x.k === 'line'); if (l && !this.hung) { A.play(l.audio, { text: l.text, scene: l.scene }); } };
+      if (rp) rp.onclick = () => {
+        if (this._speaking) { U.toast('말이 끝나면 다시 들을 수 있어요'); return; }
+        const l = [...this.log].reverse().find(x => x.k === 'line'); if (l && !this.hung) { A.play(l.audio, { text: l.text, scene: l.scene }); }
+      };
       const spk = el.querySelector('[data-spk]');
       if (spk) spk.onclick = () => { VP.setS({ sound: !VP.S.sound }); spk.classList.toggle('on', VP.S.sound); if (!VP.S.sound) A.stopLine(); U.toast(VP.S.sound ? '소리를 켰어요' : '소리를 껐어요. 자막만 나와요'); };
       return talk;
@@ -145,7 +152,9 @@
       this.log.push(entry); this.flag(o.flag);
       const p = A.play(L.aid, { text: L.t, scene: L.role.scene });
       if (this.talk) this.talk.bubble(L.t, '', p.ms);
-      await this.race(p.done); await this.wait(o.gap ?? 380);
+      this._speaking = true;
+      try { await this.race(p.done); } finally { this._speaking = false; }
+      await this.wait(o.gap ?? 380);
     }
     async choose(opts, o = {}) {
       this.check(); if (this.hung) throw new HangUp('user');
@@ -202,7 +211,7 @@
     sms({ from, number, msgs, day = '오늘' }) {
       this.check();
       const body = msgs.map(m => `<div class="msg ${m.me ? 'me' : ''}">${m.html}<span class="tm">${m.time || '오후 2:14'}</span></div>`).join('');
-      const el = U.h(`<section class="white" data-bar="light">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${from}</div><button class="ib" aria-hidden="true">${ic.more}</button></div>
+      const el = U.h(`<section class="white" data-bar="light">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${from}</div>${U.pchip}</div>
         <div class="thread"><div class="day">${day}</div>${body}</div><div class="composer"><span>메시지 입력</span></div></section>`);
       U.show(el, 'push');
       msgs.forEach(m => !m.me && this.msgLog(from, m.html.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''), { flag: m.flag }));
@@ -217,7 +226,7 @@
     /* ---------- 웹 페이지 ---------- */
     web({ url, html }) {
       this.check();
-      const el = U.h(`<section class="white">${this.pill()}<div class="urlbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="u">${ic.tune}<span>${url}</span></div></div><div class="web">${html}</div></section>`);
+      const el = U.h(`<section class="white">${this.pill()}<div class="urlbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="u">${ic.tune}<span>${url}</span></div>${U.pchip}</div><div class="web">${html}</div></section>`);
       U.show(el, 'push');
       this.note(`링크를 눌러 ${url} 를 열었어요`);
       return this.race(new Promise(res => {
@@ -230,7 +239,7 @@
     /* ---------- 앱 설치 (스토어) ---------- */
     store({ name, dev, desc, rating = '4.3', count = '1천만+' }) {
       this.check();
-      const el = U.h(`<section class="white">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">앱 스토어</div></div>
+      const el = U.h(`<section class="white">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">앱 스토어</div>${U.pchip}</div>
         <div class="store"><div class="hd"><div class="ico">${ic.shield}</div><div><h3>${name}</h3><div class="dev">${dev}</div></div></div>
         <div class="stats"><div><b>${rating}★</b>리뷰</div><div><b>${count}</b>다운로드</div><div><b>전체이용가</b>등급</div></div>
         <button class="inst" data-inst>설치</button><div class="bar" style="display:none"><i></i></div><div class="desc">${desc}</div></div></section>`);
@@ -260,7 +269,7 @@
     bank({ to, amount, memo, from = '내 입출금 통장', account = '연습은행 110-***-482910', warn, shared = false }) {
       this.check();
       const el = U.h(`<section class="white bank">${shared ? '<div class="sharebar">화면 공유 중 · 퀵서포트 원격지원</div>' : ''}${this.pill()}
-        <div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="t" style="text-align:center;margin-right:48px">연습은행</div></div>
+        <div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="t" style="text-align:center">연습은행</div>${U.pchip}</div>
         <div class="scroll"><div class="who2"><div class="bav">${to[0]}</div><div class="to">${to} 님에게</div><div class="amt">${U.won(amount)}을<br>보낼까요?</div></div>
         <div class="kv2"><div><span>받는 계좌</span><b class="nw">${account}</b></div><div><span>받는 분에게 표시</span><b>${memo}</b></div><div><span>출금 계좌</span><b>${from}</b></div></div></div>
         <p class="fine">연습 화면이에요. 실제로 돈이 나가지 않아요.</p><button class="send" data-send>보내기</button></section>`);
@@ -297,7 +306,7 @@
     chat({ name, initial, history = [] }) {
       this.check();
       const row = (m) => m.me ? `<div class="msg me">${U.nw(m.html)}<span class="tm">${m.time || ''}</span></div>` : `<div class="crow"><div class="chat-av">${initial}</div><div><div class="who">${name}</div><div class="msg">${U.nw(m.html)}<span class="tm">${m.time || ''}</span></div></div></div>`;
-      const el = U.h(`<section class="white chatbg"><div class="appbar" style="background:#E6EAEF"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${name}</div><button class="ib" data-callf aria-label="전화 걸기">${ic.phone.replace('<svg', '<svg fill="#333"')}</button></div>
+      const el = U.h(`<section class="white chatbg"><div class="appbar" style="background:#E6EAEF"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${name}</div>${U.pchip}<button class="ib" data-callf aria-label="전화 걸기">${ic.phone.replace('<svg', '<svg fill="#333"')}</button></div>
         <div class="thread">${history.map(m => (m.day ? `<div class="day">${m.day}</div>` : '') + row(m)).join('')}</div><div class="reply" style="display:none"></div><div class="composer"><span>메시지 입력</span></div></section>`);
       U.show(el, 'push');
       const th = el.querySelector('.thread'), rp = el.querySelector('.reply'); const self = this;
@@ -314,7 +323,7 @@
         },
         me(text) { th.appendChild(U.h(row({ me: true, html: text, time: '오후 3:03' }))); scroll(); self.log.push({ t: self.now(), k: 'me', text }); },
         choose(opts, title = '답장하기') {
-          rp.innerHTML = `<h4>${title}</h4>` + opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join(''); rp.style.display = '';
+          rp.innerHTML = `<h4>${title}</h4>` + U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join(''); rp.style.display = '';
           scroll();
           return self.race(new Promise(res => {
             rp.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { rp.style.display = 'none'; res(+b.dataset.i); });
@@ -329,7 +338,7 @@
     /* ---------- 종이 안내문 / 카메라 ---------- */
     paper({ html, opts, title = '어떻게 할까요?' }) {
       this.check();
-      const el = U.h(`<section><div class="appbar"><button class="ib" data-x aria-label="그만하기">${ic.x}</button><div class="t">현관문</div></div><div class="door">${html}</div><div class="reply"><h4>${title}</h4>${opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join('')}</div></section>`);
+      const el = U.h(`<section><div class="appbar"><button class="ib" data-x aria-label="그만하기">${ic.x}</button><div class="t">현관문</div>${U.pchip}</div><div class="door">${html}</div><div class="reply"><h4>${title}</h4>${U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join('')}</div></section>`);
       U.show(el, U.top() && U.top().classList.contains('home') ? 'push' : 'fade');
       const cv = el.querySelector('canvas'); if (cv) U.fakeQR(cv);
       return this.race(new Promise(res => { el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => res(+b.dataset.i)); el.querySelector('[data-x]').onclick = () => this.askQuit(); }));
@@ -363,7 +372,8 @@
 
   function showDetail(E, kind, o) {
     const sc = E.sc, v = Object.assign({}, VERDICT[kind], (sc.verdicts || {})[kind] || {}, o);
-    const hits = E.log.filter(l => l.flag && sc.flags && sc.flags[l.flag]);
+    const isHit = (l) => l.flag && sc.flags && sc.flags[l.flag];
+    const hits = E.log.map((l, i) => ({ l, i })).filter(x => isHit(x.l));
     const audioLines = E.log.filter(l => l.k === 'line' && A.buffer(l.audio));
     const recSec = audioLines.reduce((s, l) => s + A.duration(l.audio), 0);
     // 파형: 대사마다 길이에 비례한 막대, 끊을 수 있던 대사는 빨강
@@ -371,27 +381,34 @@
     if (recSec > 0) {
       audioLines.forEach(l => {
         const n = Math.max(2, Math.round(N * A.duration(l.audio) / recSec)); const pk = A.peaks(l.audio, n) || [];
-        bars += pk.map(p => `<i class="${l.flag && sc.flags[l.flag] ? 'r' : ''}" style="height:${Math.max(8, Math.min(100, p * 140)).toFixed(0)}%"></i>`).join('');
+        bars += pk.map(p => '<i class="' + (isHit(l) ? 'r' : '') + '" style="height:' + Math.max(8, Math.min(100, p * 140)).toFixed(0) + '%"></i>').join('');
       });
     }
-    const rows = E.log.map((l, i) => {
-      const hit = l.flag && sc.flags && sc.flags[l.flag];
+    const who = (l) => l.k === 'line' ? l.name : l.k === 'msg' ? l.name + ' (메시지)' : l.k === 'me' ? '나' : '';
+    const row = (l, i, withWhy) => {
+      const hit = isHit(l);
       const cls = (l.k === 'me' ? 'me' : l.k === 'sys' ? 'sys' : '') + (hit ? ' hit' : '');
-      const who = l.k === 'line' ? l.name : l.k === 'msg' ? l.name + ' (메시지)' : l.k === 'me' ? '나' : '';
-      return `<button class="row ${cls}" data-i="${i}"${l.k === 'line' ? '' : ' tabindex="-1"'}><time>${l.k === 'sys' ? '' : U.mmss(l.t)}</time><span>${who ? `<span class="who3">${who}</span>` : ''}<span class="tx">${l.text}</span>${hit ? `<span class="why">${sc.flags[l.flag]}</span>` : ''}</span></button>`;
-    }).join('');
-    const nums = E.numbers.filter(Boolean).map(n => `<span class="nw">${n}</span>`).join(' · ');
-    const el = U.h(`<section class="detail"><div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.back}</button><div class="t"></div></div>
-      <div class="scroll">
-        <div class="bav2" style="background:${sc.color}">${sc.initial}</div><h2>${sc.who}</h2><div class="nn">${nums}</div>
-        <div class="verdict"><div class="k ${v.cls}">${v.k}</div><h3>${v.t}</h3>${v.b ? `<p>${v.b}</p>` : ''}</div>
-        <div class="rec"><div class="rh"><span>${recSec ? '통화 녹음 · ' + U.mmss(recSec) : '기록'}</span>${hits.length ? `<em>${kind === 'safe' || kind === 'declined' ? '수상한 신호' : '끊을 수 있던 곳'} ${hits.length}</em>` : ''}</div>
-          ${bars ? `<div class="wave" aria-hidden="true">${bars}</div>` : ''}
-          <div class="tr">${rows}</div></div>
-        <div class="lesson"><h4>기억할 것</h4><p>${sc.lesson}</p><small>${sc.source}</small></div>
-        <div style="height:8px"></div>
-      </div>
-      <div class="bbar"><button data-list>목록으로</button><button class="pri" data-retry>다시 해보기</button></div></section>`);
+      const w = who(l);
+      return '<button class="row ' + cls + '" data-i="' + i + '"' + (l.k === 'line' ? '' : ' tabindex="-1"') + '><time>' + (l.k === 'sys' ? '' : U.mmss(l.t)) + '</time><span>' + (w ? '<span class="who3">' + w + '</span>' : '') + '<span class="tx">' + U.nw(l.text) + '</span>' + (hit && withWhy ? '<span class="why">' + sc.flags[l.flag] + '</span>' : '') + (l.k === 'line' ? '<span class="play">' + ic.speaker + '다시 듣기</span>' : '') + '</span></button>';
+    };
+    const label = kind === 'safe' || kind === 'declined' ? '수상한 신호' : '끊을 수 있던 곳';
+    const full = E.log.map((l, i) => row(l, i, true)).join('');
+    const keyRows = hits.map(x => row(x.l, x.i, true)).join('');
+    const nums = E.numbers.filter(Boolean).map(n => '<span class="nw">' + n + '</span>').join(' · ');
+    const next = VP.SCENARIOS.find(s => s.id !== sc.id && !VP.S.done[s.id]) || null;
+    const el = U.h('<section class="detail"><div class="appbar"><button class="ib" data-x aria-label="닫기">' + ic.back + '</button><div class="t"></div></div>'
+      + '<div class="scroll">'
+      + '<div class="bav2" style="background:' + sc.color + '">' + sc.initial + '</div><h2>' + sc.who + '</h2><div class="nn">' + nums + '</div>'
+      + '<div class="verdict"><div class="k ' + v.cls + '">' + v.k + '</div><h3>' + v.t + '</h3>' + (v.b ? '<p>' + v.b + '</p>' : '') + '</div>'
+      + '<div class="rec"><div class="rh"><span>' + (recSec ? '통화 녹음 · ' + U.mmss(recSec) : '기록') + '</span>' + (hits.length ? '<em>' + label + ' ' + hits.length + '</em>' : '') + '</div>'
+      + (bars ? '<div class="wave" aria-hidden="true">' + bars + '</div>' : '')
+      + (hits.length ? '<div class="tr key">' + keyRows + '</div><button class="morebtn" data-more aria-expanded="false">전체 기록 보기 · ' + E.log.length + '줄' + ic.chev + '</button><div class="tr full" hidden>' + full + '</div>' : '<div class="tr">' + full + '</div>')
+      + '</div>'
+      + '<div class="lesson"><h4>기억할 것</h4><p>' + sc.lesson + '</p><small>' + sc.source + '</small></div>'
+      + '<div class="group">' + (next ? '<button class="item press" data-next><div class="m"><b>다음 연습</b><span>' + next.title + '</span></div>' + ic.chev.replace('<svg', '<svg class="chev"') + '</button>' : '<div class="item"><div class="m"><b>10개 연습을 모두 끝냈어요</b><span>기억할 것 탭을 한 번 더 읽어 보세요</span></div></div>')
+      + '<button class="item press" data-share><div class="m"><b>가족에게 결과 보내기</b><span>문자나 메신저로 보낼 수 있어요</span></div>' + ic.chev.replace('<svg', '<svg class="chev"') + '</button></div>'
+      + '<div style="height:8px"></div></div>'
+      + '<div class="bbar"><button data-list>목록으로</button><button class="pri" data-retry>다시 해보기</button></div></section>');
     VP.ui.truncate(1);
     U.show(el, 'over');
     el.querySelectorAll('.tr .row').forEach(r => r.onclick = () => {
@@ -399,15 +416,20 @@
       el.querySelectorAll('.row.playing').forEach(x => x.classList.remove('playing')); r.classList.add('playing');
       const p = A.play(l.audio, { text: l.text, scene: l.scene }); p.done.then(() => r.classList.remove('playing'));
     });
+    const mb = el.querySelector('[data-more]');
+    if (mb) mb.onclick = () => { const f = el.querySelector('.tr.full'); const open = f.hidden; f.hidden = !open; el.querySelector('.tr.key').hidden = open; mb.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.firstChild.textContent = open ? '중요한 곳만 보기' : '전체 기록 보기 · ' + E.log.length + '줄'; };
     el._onClose = () => { A.stopLine(); VP.app.refresh(); };
     el.querySelector('[data-x]').onclick = () => U.back();
     el.querySelector('[data-list]').onclick = () => U.back();
     el.querySelector('[data-retry]').onclick = () => { A.stopLine(); U.back(); setTimeout(() => VP.run(sc.id), 380); };
+    const nx = el.querySelector('[data-next]'); if (nx) nx.onclick = () => { A.stopLine(); U.back(); setTimeout(() => VP.app.openRow(next.id), 380); };
+    el.querySelector('[data-share]').onclick = () => VP.share({ title: '연습 전화', text: '[연습 전화] ' + sc.title + ' 연습: ' + v.k + '. ' + sc.lesson, url: VP.APP_URL });
   }
 
   // 실행기
   VP.run = async (id) => {
     const sc = VP.SCENARIOS.find(s => s.id === id); if (!sc) return;
+    if (VP.current && !VP.current.finished) return; // 두 번 눌러도 하나만 시작
     A.ctx(); // 사용자 터치 안에서 소리 장치 열기
     const ids = Object.keys(VP.LINES).filter(k => k.startsWith(id + '_')).map(k => VP.line(k).aid);
     A.preload(ids);

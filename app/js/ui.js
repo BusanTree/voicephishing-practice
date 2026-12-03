@@ -34,6 +34,9 @@
     bank: S('<path d="M3 21h18M3 10h18M5 10l7-6 7 6M5 10v11M19 10v11M9.5 14v3.5M14.5 14v3.5"/>'),
   };
 
+  // 선택지 보여 주는 순서 섞기 (다시 해도 자리로 정답을 외우지 않게). 돌려주는 값은 원래 번호
+  U.shuffled = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  U.pchip = '<span class="pchip" aria-label="연습 화면">연습 중</span>';
   U.h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   U.esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   U.sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -52,7 +55,13 @@
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
   U.top = () => stack[stack.length - 1] || null;
   U.depth = () => stack.length;
-  function syncBar(el) { bar.classList.toggle('dark', !!(el && (el.classList.contains('dark') || el.dataset.bar === 'dark'))); }
+  // 화면이 어두우면 상태표시줄(실제 폰의 상단 색 포함)도 어둡게
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncBar(el) {
+    const dark = !!(el && (el.classList.contains('dark') || el.dataset.bar === 'dark'));
+    bar.classList.toggle('dark', dark);
+    if (themeMeta && el) themeMeta.setAttribute('content', dark ? (el.classList.contains('incoming') ? '#2B3340' : '#1C1C1E') : getComputedStyle(el).backgroundColor || '#F4F4F6');
+  }
   function anim(to, from, mode, done) {
     const fin = () => { done && done(); };
     if (!from || matchMedia('(prefers-reduced-motion:reduce)').matches) { fin(); return; }
@@ -88,9 +97,11 @@
       if (removeFrom) from.remove(); else if (from && stack.includes(from) && U.top() !== from) from.style.visibility = 'hidden';
       el.style.zIndex = '';
     });
-    if (pushLike && history.pushState) { try { history.pushState({ d: stack.length }, ''); } catch (e) { } }
+    if (pushLike) guard();
     return el;
   };
+  // 뒤로가기용 기록은 하나만 유지한다 (여러 번 연습해도 앱을 나갈 때 뒤로가기를 여러 번 누르지 않게)
+  function guard() { try { if (!(history.state && history.state.vp)) history.pushState({ vp: 1 }, ''); } catch (e) { } }
   // 아래에서 n개만 남기고 위 화면을 지운다 (연습이 끝날 때)
   U.truncate = (n) => {
     while (stack.length > n) { const s = stack.pop(); s.remove(); }
@@ -109,9 +120,10 @@
   // 안드로이드 뒤로가기
   U.onBack = null; // 시나리오 진행 중에는 엔진이 가로챈다
   window.addEventListener('popstate', () => {
-    if (U.onBack) { U.onBack(); try { history.pushState({}, ''); } catch (e) { } return; }
-    if (closeOverlay()) { try { history.pushState({}, ''); } catch (e) { } return; }
+    if (U.onBack) { U.onBack(); guard(); return; }
+    if (closeOverlay()) { if (stack.length > 1) guard(); return; }
     U.back();
+    if (stack.length > 1) guard();
   });
 
   // ---- 토스트 ----

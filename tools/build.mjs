@@ -15,7 +15,7 @@ for (const m of [...html.matchAll(/__JS__(js\/[^_]+)__/g)]) {
 }
 const icon = await readFile(join(app, 'icon.svg'), 'utf8');
 const iconUri = 'data:image/svg+xml;base64,' + Buffer.from(icon).toString('base64');
-html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace(/href="icon\.svg"/g, `href="${iconUri}"`);
+html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="apple-touch-icon" href="apple-touch-icon.png">\n', '').replace(/href="icon\.svg"/g, `href="${iconUri}"`);
 html = html.replace(/<script>\nif \('serviceWorker'[\s\S]*?<\/script>\n/, '');
 const files = (await readdir(join(app, 'audio'))).filter(f => f.endsWith('.mp3')).sort();
 const audio = {};

@@ -10,6 +10,25 @@
   function applyScale() { document.documentElement.style.setProperty('--scale', VP.S.scale); }
   applyScale();
 
+  VP.APP_URL = 'https://busantree.github.io/voicephishing-practice/';
+  // 공유: 휴대폰 공유 창(문자·카톡) → 안 되면 복사
+  VP.share = async ({ title, text, url }) => {
+    try { if (navigator.share) { await navigator.share({ title, text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const all = text + (url ? '\n' + url : '');
+    try { await navigator.clipboard.writeText(all); U.toast('복사했어요. 문자나 메신저에 붙여 넣으세요'); }
+    catch (e) { U.dialog({ title: '이 글을 복사해서 보내세요', body: U.esc(all).replace(/\n/g, '<br>'), buttons: ['닫기'] }); }
+  };
+  // 홈 화면에 아이콘 추가 (안드로이드 크롬은 바로, 아이폰은 방법 안내)
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  async function install() {
+    if (standalone()) { U.toast('이미 홈 화면에서 열고 계세요'); return; }
+    if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; return; }
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    U.dialog({ title: '홈 화면에 아이콘 만들기', body: ios ? '아래쪽 가운데 <b>공유 버튼</b>(네모에 위 화살표)을 누른 뒤 <b>홈 화면에 추가</b>를 누르세요.' : '크롬 오른쪽 위 <b>점 세 개(⋮)</b>를 누른 뒤 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요. 삼성 인터넷은 아래쪽 메뉴(≡)에서 <b>현재 페이지 추가 → 홈 화면</b>이에요.', buttons: ['알겠어요'] });
+  }
+
   const seg = (key, opts) => `<div class="seg" data-seg="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(VP.S[key]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const sw = (key) => `<div class="sw ${VP.S[key] ? 'on' : ''}" data-sw="${key}" role="switch" aria-checked="${!!VP.S[key]}"><i></i></div>`;
   function bindControls(root) {
@@ -61,7 +80,8 @@
   }
   function callsPane() {
     const all = VP.SCENARIOS; const todo = all.filter(s => !VP.S.done[s.id]); const done = all.filter(s => VP.S.done[s.id]);
-    return `<div class="bigtitle"><div>받을 전화<small>${done.length ? `10개 중 ${done.length}개 끝냈어요` : '눌러서 하나씩 받아보세요'}</small></div></div>
+    const sub = done.length === all.length ? '10개 모두 끝냈어요. 언제든 다시 해보세요' : done.length ? `10개 중 ${done.length}개 끝냈어요` : '눌러서 하나씩 받아보세요';
+    return `<div class="bigtitle"><div>받을 전화<small>${sub}</small></div></div>
       <div class="recents">${todo.length ? `<div class="gl">새 연습 ${todo.length}</div>${todo.map(row).join('')}` : ''}${done.length ? `<div class="gl">끝낸 연습</div>${done.map(row).join('')}` : ''}<div style="height:16px"></div></div>`;
   }
   function rulesPane() {
@@ -76,12 +96,22 @@
     return `<div class="bigtitle"><div>기억할 것<small>모든 연습이 이 다섯 가지로 모여요</small></div></div>
       <div class="group">${R.map(([b, s]) => `<div class="rule"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
       <div class="gtitle">이미 돈을 보냈거나 의심될 때</div>
-      <div class="group sos">${tel('112', '경찰', '지급정지 요청')}${tel('1394', '보이스피싱 통합대응단', '24시간 상담')}${tel('1332', '금융감독원', '')}</div>
-      <p class="note">이 세 번호는 실제로 전화가 걸려요. 휴대폰이 이상하면 다른 전화로 거세요.</p><div style="height:12px"></div>`;
+      <div class="group sos">${tel('112', '경찰', '지급정지 요청')}${tel('1394', '보이스피싱 통합대응단', '24시간 상담')}${tel('1332', '금융감독원', '')}<div class="item"><div class="m"><b style="font-size:1.02rem">돈을 보낸 은행 고객센터</b><span>여기에도 바로 지급정지를 요청하세요. 번호는 통장이나 카드 뒷면에 있어요</span></div></div></div>
+      <p class="note">위 세 번호는 실제로 전화가 걸려요. 휴대폰이 이상하면 다른 전화로 거세요.</p>
+      <div class="gtitle">미리 막아 두기</div>
+      <div class="group">
+        <div class="rule"><b>금융거래 안심차단</b><span>내 이름으로 대출·카드 발급, 비대면 계좌 개설이 되지 않게 미리 막아 둬요. 거래하는 은행 창구나 은행 앱에서 신청해요.</span></div>
+        <div class="rule"><b>휴대폰 가입제한</b><span>남이 내 이름으로 휴대폰을 새로 개통하지 못하게 막아요. 이미 쓰고 계신 분은 엠세이퍼(msafer.or.kr)나 통신사 직영점에서 신청해요. 상담 1670-1382.</span></div>
+        <div class="rule"><b>갤럭시 '보이스피싱 의심 전화 알림'</b><span>모르는 번호와 통화할 때 의심되면 소리와 진동으로 알려 줘요. One UI 8.0 이상이면 기본으로 켜져 있고, 전화 앱 설정에서 확인할 수 있어요.</span></div>
+      </div><div style="height:12px"></div>`;
   }
   function setPane() {
     return `<div class="bigtitle"><div>설정</div></div>
       <div class="group"><div class="item"><div class="m"><b>글씨 크기</b></div>${seg('scale', sizeOpts)}</div></div>
+      <div class="group">
+        <button class="item press" data-install><div class="m"><b>홈 화면에 아이콘 만들기</b><span>앱처럼 바로 열 수 있어요</span></div>${ic.chev.replace('<svg', '<svg class="chev"')}</button>
+        <button class="item press" data-shareapp><div class="m"><b>가족에게 이 앱 보내기</b><span>부모님께 링크를 보내 드리세요</span></div>${ic.chev.replace('<svg', '<svg class="chev"')}</button>
+      </div>
       <div class="group">
         <div class="item press"><div class="m"><b>대사 소리</b><span>끄면 자막만 나와요</span></div>${sw('sound')}</div>
         <div class="item press"><div class="m"><b>전화 음질 효과</b><span>실제 통화처럼 들리게 해요</span></div>${sw('phonefx')}</div>
@@ -93,7 +123,7 @@
       </div>
       <div class="group"><button class="item press" data-reset><div class="m"><b style="color:var(--red)">연습 기록 지우기</b></div></button></div>
       <div class="gtitle">만든 근거</div>
-      <div class="group"><div class="rule"><span>금융위원회·금융감독원 보이스피싱 피해예방 10계명 (2026.2.10)<br>금융감독원 소비자경보 2026-26호 (2026.10.6), 2026-28호 (2026.11.13)<br>경찰청 전기통신금융사기 통합대응단 보도자료 (2025.5.28)<br>연합뉴스 (2026.7.21) · 서울신문 (2026.11.30) · KBS (2026.4.15) · 공감신문 (2026.11.11) · 이데일리 (2026.9.24) · KB캐피탈 (2026.3.23)</span></div></div>
+      <div class="group"><div class="rule"><span>금융위원회·금융감독원 보이스피싱 피해예방 10계명 (2026.2.10)<br>금융감독원 소비자경보 2026-26호 (2026.10.6), 2026-28호 (2026.11.13)<br>경찰청 전기통신금융사기 통합대응단 보도자료 (2025.5.28)<br>금융감독원 보이스피싱지킴이 (안심차단 서비스 안내)<br>명의도용방지서비스 엠세이퍼 공지 (2026.11.12) · 과학기술정보통신부 정책브리핑 (2026.2.12)<br>연합뉴스 (2026.7.21) · 서울신문 (2026.11.30) · KBS (2026.4.15) · 공감신문 (2026.11.11) · 이데일리 (2026.9.24) · KB캐피탈 (2026.3.23)</span></div></div>
       <p class="note">대사 음성: AI 음성(ElevenLabs). 앱 속 전화번호·계좌·회사 이름은 모두 연습용 가짜예요.</p><div style="height:12px"></div>`;
   }
   function render() {
@@ -108,6 +138,8 @@
       if (open) { c.classList.add('open'); c.setAttribute('aria-expanded', 'true'); const ex = c.nextElementSibling; setTimeout(() => ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); }
     });
     sc.querySelectorAll('[data-run]').forEach(b => b.onclick = (e) => { e.stopPropagation(); VP.audio.ctx(); VP.run(b.dataset.run); });
+    const inb = sc.querySelector('[data-install]'); if (inb) inb.onclick = install;
+    const shb = sc.querySelector('[data-shareapp]'); if (shb) shb.onclick = () => VP.share({ title: '연습 전화', text: '진짜 같은 보이스피싱 전화를 미리 받아보는 연습 앱이에요. 실제로 전화가 걸리거나 돈이 나가지 않아요.', url: VP.APP_URL });
     const rs = sc.querySelector('[data-reset]');
     if (rs) rs.onclick = async () => { const i = await U.dialog({ title: '연습 기록을 지울까요?', body: '끝낸 연습 표시가 모두 사라져요.', buttons: ['취소', '지우기'], danger: 1 }); if (i === 1) { VP.setS({ done: {} }); U.toast('기록을 지웠어요'); } };
     if (y && tab === 'calls') sc.scrollTop = y;
@@ -126,7 +158,14 @@
     }
     U.truncate(1); homeEl.style.visibility = ''; render();
   }
-  VP.app = { home: () => home(false), refresh: () => homeEl && render() };
+  // 목록에서 한 줄을 펼쳐 보여 주기 (복기 화면의 '다음 연습')
+  function openRow(id) {
+    tab = 'calls'; home(false);
+    const c = homeEl.querySelector(`.cl[data-id="${id}"]`); if (!c) return;
+    c.classList.add('open'); c.setAttribute('aria-expanded', 'true');
+    setTimeout(() => c.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+  }
+  VP.app = { home: () => home(false), refresh: () => homeEl && render(), openRow };
 
   // 시작
   if (VP.S.onboarded) home(true); else onboarding();

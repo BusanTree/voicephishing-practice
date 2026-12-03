@@ -4,16 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F4F6">
-<meta name="description" content="진짜 같은 보이스피싱 전화를 안전하게 먼저 받아보는 연습 앱">
+<meta name="description" content="진짜 같은 보이스피싱 전화를 안전하게 먼저 받아보는 연습 앱. 실제로 전화가 걸리거나 돈이 나가지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연습 전화 - 보이스피싱 미리 겪어보기">
+<meta property="og:description" content="진짜 같은 사기 전화를 안전하게 먼저 받아보세요. 실제로 전화가 걸리거나 돈이 나가지 않아요.">
+<meta property="og:image" content="https://busantree.github.io/voicephishing-practice/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://busantree.github.io/voicephishing-practice/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="연습 전화">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>연습 전화</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFDMUMxRSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUwIiBmaWxsPSIjRTU0NDNBIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI2Mikgcm90YXRlKDEzNSkgc2NhbGUoOSkgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSIjZmZmIiBkPSJNNi42IDEwLjhhMTUuMSAxNS4xIDAgMDA2LjYgNi42bDIuMi0yLjJhMSAxIDAgMDExLS4yNSAxMS40IDExLjQgMCAwMDMuNi41NyAxIDEgMCAwMTEgMVYyMGExIDEgMCAwMS0xIDFBMTcgMTcgMCAwMTMgNGExIDEgMCAwMTEtMWgzLjVhMSAxIDAgMDExIDFjMCAxLjI1LjIgMi40NS41NyAzLjU3YTEgMSAwIDAxLS4yNSAxeiIvPjwvc3ZnPg0K" type="image/svg+xml">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFDMUMxRSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUwIiBmaWxsPSIjRTU0NDNBIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI2Mikgcm90YXRlKDEzNSkgc2NhbGUoOSkgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSIjZmZmIiBkPSJNNi42IDEwLjhhMTUuMSAxNS4xIDAgMDA2LjYgNi42bDIuMi0yLjJhMSAxIDAgMDExLS4yNSAxMS40IDExLjQgMCAwMDMuNi41NyAxIDEgMCAwMTEgMVYyMGExIDEgMCAwMS0xIDFBMTcgMTcgMCAwMTMgNGExIDEgMCAwMTEtMWgzLjVhMSAxIDAgMDExIDFjMCAxLjI1LjIgMi40NS41NyAzLjU3YTEgMSAwIDAxLS4yNSAxeiIvPjwvc3ZnPg0K">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 미리 받는 전화 — 휴대폰 기본 앱 문법(One UI)을 따르는 화면 스타일 */
 :root{
   --scale:1.15;
-  --bg:#F4F4F6;--card:#fff;--ink:#000;--ink2:#555;--ink3:#8A8A8E;--ink4:#B4B4B8;--line:#ECECEF;
+  --bg:#F4F4F6;--card:#fff;--ink:#000;--ink2:#4A4A4E;--ink3:#6B6B70;--ink4:#9A9A9F;--line:#E6E6EA;
   --blue:#3E7BFA;--red:#E0362C;--green:#2DBE60;--call:#1C1C1E;--call2:#2C2C2E;
   --ease:cubic-bezier(.2,.8,.2,1);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
@@ -72,7 +84,7 @@ input{user-select:text;-webkit-user-select:text}
 .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .22s var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .sw.on{background:var(--blue)}.sw.on i{transform:translateX(20px)}
 .seg{display:flex;background:#EDEDF0;border-radius:14px;padding:3px;flex:none}
-.seg button{height:38px;min-width:46px;padding:0 10px;border-radius:11px;font-weight:600;color:var(--ink2);font-size:.9rem}
+.seg button{height:44px;min-width:48px;padding:0 11px;border-radius:11px;font-weight:600;color:var(--ink2);font-size:.9rem}
 .seg button.on{background:#fff;color:#000;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
 /* 하단 텍스트 버튼 바 */
@@ -85,7 +97,7 @@ input{user-select:text;-webkit-user-select:text}
 
 /* 탭 */
 .tabs{flex:none;display:flex;background:var(--bg);border-top:1px solid #E3E3E7;padding-bottom:var(--safe-b)}
-.tabs button{flex:1;height:60px;font-size:.92rem;font-weight:600;color:var(--ink4)}
+.tabs button{flex:1;height:62px;font-size:.95rem;font-weight:600;color:#8E8E93}
 .tabs button.on{color:#000}
 
 /* 통화기록 목록 */
@@ -282,7 +294,8 @@ input{user-select:text;-webkit-user-select:text}
 .scrim.on{opacity:1}
 .dlg{position:absolute;left:12px;right:12px;bottom:calc(16px + var(--safe-b));z-index:71;background:#fff;color:#000;border-radius:26px;padding:24px 24px 6px;transform:translateY(30px);opacity:0;transition:transform .32s var(--ease),opacity .25s}
 .dlg.on{transform:none;opacity:1}
-.dlg b{display:block;font-size:1.15rem;font-weight:700;line-height:1.4}
+.dlg>b{display:block;font-size:1.15rem;font-weight:700;line-height:1.4}
+.dlg p b{font-weight:700;color:#000}
 .dlg p{font-size:.95rem;color:#444;line-height:1.55;margin-top:10px}
 .dlg .bt{display:flex;margin-top:12px}
 .dlg .bt button{flex:1;height:52px;font-size:1rem;font-weight:600;color:var(--blue);border-radius:14px}
@@ -368,6 +381,17 @@ input{user-select:text;-webkit-user-select:text}
 .sos .callb{width:44px;height:44px;border-radius:50%;background:#2DBE60;display:flex;align-items:center;justify-content:center;flex:none}
 .sos .callb svg{width:20px;height:20px;fill:#fff}
 
+/* 연습 표시 (통화 밖 화면) */
+.pchip{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:#7A5B00;background:#FFF3C4;border-radius:99px;padding:4px 10px;margin:0 6px;white-space:nowrap}
+.pchip:before{content:"";width:6px;height:6px;border-radius:50%;background:#E5A800}
+/* 복기: 전체 기록 펼치기, 다시 듣기 표시 */
+.morebtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:50px;margin:4px 0 6px;border-top:1px solid #F0F0F2;font-size:.92rem;font-weight:600;color:var(--blue)}
+.morebtn svg{width:16px;height:16px;transform:rotate(90deg);transition:transform .2s}
+.morebtn.open svg{transform:rotate(-90deg)}
+.tr .play{display:flex;width:max-content;align-items:center;gap:4px;font-size:.78rem;color:var(--blue);font-weight:600;margin-top:4px}
+.tr .play svg{width:14px;height:14px}
+.detail .group{margin-top:0}
+.detail .item .chev{width:18px;height:18px;color:var(--ink4)}
 .toast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,16px);background:rgba(40,40,44,.94);color:#fff;font-size:.9rem;padding:11px 18px;border-radius:20px;opacity:0;transition:.25s var(--ease);z-index:95;pointer-events:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -564,7 +588,8 @@ VP.LINES = {
   // 대사 재생. 소리를 끈 경우나 파일이 없으면 글자 수로 시간을 잡는다.
   A.play = (id, opt = {}) => {
     A.stopLine();
-    const fallbackMs = Math.max(1600, (opt.text || '').length * 95);
+    // 소리를 끈 때는 자막을 읽을 시간(글자당 0.15초)을 둔다
+    const fallbackMs = VP.S.sound ? Math.max(1600, (opt.text || '').length * 95) : Math.max(2400, (opt.text || '').length * 150);
     let resolve; const done = new Promise(r => resolve = r);
     const fin = () => { if (current && current.done === done) current = null; resolve(); };
     if (!VP.S.sound) { const t = setTimeout(fin, fallbackMs); current = { stop: () => { clearTimeout(t); fin(); }, done }; return { done, ms: fallbackMs }; }
@@ -665,6 +690,9 @@ VP.LINES = {
     bank: S('<path d="M3 21h18M3 10h18M5 10l7-6 7 6M5 10v11M19 10v11M9.5 14v3.5M14.5 14v3.5"/>'),
   };
 
+  // 선택지 보여 주는 순서 섞기 (다시 해도 자리로 정답을 외우지 않게). 돌려주는 값은 원래 번호
+  U.shuffled = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  U.pchip = '<span class="pchip" aria-label="연습 화면">연습 중</span>';
   U.h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   U.esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   U.sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -683,7 +711,13 @@ VP.LINES = {
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
   U.top = () => stack[stack.length - 1] || null;
   U.depth = () => stack.length;
-  function syncBar(el) { bar.classList.toggle('dark', !!(el && (el.classList.contains('dark') || el.dataset.bar === 'dark'))); }
+  // 화면이 어두우면 상태표시줄(실제 폰의 상단 색 포함)도 어둡게
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncBar(el) {
+    const dark = !!(el && (el.classList.contains('dark') || el.dataset.bar === 'dark'));
+    bar.classList.toggle('dark', dark);
+    if (themeMeta && el) themeMeta.setAttribute('content', dark ? (el.classList.contains('incoming') ? '#2B3340' : '#1C1C1E') : getComputedStyle(el).backgroundColor || '#F4F4F6');
+  }
   function anim(to, from, mode, done) {
     const fin = () => { done && done(); };
     if (!from || matchMedia('(prefers-reduced-motion:reduce)').matches) { fin(); return; }
@@ -719,9 +753,11 @@ VP.LINES = {
       if (removeFrom) from.remove(); else if (from && stack.includes(from) && U.top() !== from) from.style.visibility = 'hidden';
       el.style.zIndex = '';
     });
-    if (pushLike && history.pushState) { try { history.pushState({ d: stack.length }, ''); } catch (e) { } }
+    if (pushLike) guard();
     return el;
   };
+  // 뒤로가기용 기록은 하나만 유지한다 (여러 번 연습해도 앱을 나갈 때 뒤로가기를 여러 번 누르지 않게)
+  function guard() { try { if (!(history.state && history.state.vp)) history.pushState({ vp: 1 }, ''); } catch (e) { } }
   // 아래에서 n개만 남기고 위 화면을 지운다 (연습이 끝날 때)
   U.truncate = (n) => {
     while (stack.length > n) { const s = stack.pop(); s.remove(); }
@@ -740,9 +776,10 @@ VP.LINES = {
   // 안드로이드 뒤로가기
   U.onBack = null; // 시나리오 진행 중에는 엔진이 가로챈다
   window.addEventListener('popstate', () => {
-    if (U.onBack) { U.onBack(); try { history.pushState({}, ''); } catch (e) { } return; }
-    if (closeOverlay()) { try { history.pushState({}, ''); } catch (e) { } return; }
+    if (U.onBack) { U.onBack(); guard(); return; }
+    if (closeOverlay()) { if (stack.length > 1) guard(); return; }
     U.back();
+    if (stack.length > 1) guard();
   });
 
   // ---- 토스트 ----
@@ -826,6 +863,9 @@ VP.LINES = {
       this.t0 = Date.now(); this.talk = null; this.call = null; this.finished = false; this.callCount = 0;
       this.resetAbort();
       U.onBack = () => this.askQuit();
+      // 화면이 다시 켜지면 화면 꺼짐 방지를 다시 건다
+      this._vis = () => { if (document.visibilityState === 'visible' && !this.finished && this._wl === null) this.wake(); };
+      document.addEventListener('visibilitychange', this._vis);
     }
     resetAbort() { this.hung = false; this._abort = new Promise((_, rej) => { this._rej = rej; }); this._abort.catch(() => { }); }
     race(p) { return Promise.race([p, this._abort]); }
@@ -843,8 +883,8 @@ VP.LINES = {
       if (i === 1) this.quit();
     }
     quit() { if (this.finished) return; this.stopAll(); this.finished = true; U.onBack = null; this._rej(new Quit()); VP.app.home(); }
-    stopAll() { A.stopLine(); A.stopRing(); clearInterval(this._timer); this.releaseWake(); }
-    async wake() { try { if (navigator.wakeLock && !this._wl) this._wl = await navigator.wakeLock.request('screen'); } catch (e) { } }
+    stopAll() { A.stopLine(); A.stopRing(); clearInterval(this._timer); this.releaseWake(); document.removeEventListener('visibilitychange', this._vis); }
+    async wake() { try { if (navigator.wakeLock && !this._wl) { this._wl = await navigator.wakeLock.request('screen'); this._wl.addEventListener('release', () => { this._wl = null; }); } } catch (e) { } }
     releaseWake() { try { this._wl && this._wl.release(); } catch (e) { } this._wl = null; }
 
     /* ---------- 이야기 카드 ---------- */
@@ -897,7 +937,8 @@ VP.LINES = {
       return talk;
     }
     connected() { if (this.call) { this.call.connecting = false; this.call.start = Date.now(); } }
-    rename(name) { if (this.talk) this.talk.setName(name); if (this.call) this.call.name = name; }
+    // 상대가 스스로 밝힌 신분. 진짜 폰처럼 통화 화면에는 번호만 두고(힌트가 되지 않게), 기록에만 남긴다
+    rename(name) { if (this.call) this.call.alias = name; }
     sub(t) { if (this.talk) this.talk.setSub(t); }
 
     // 통화 화면과 은행 창구 장면이 함께 쓰는 '말하는 화면'
@@ -926,7 +967,7 @@ VP.LINES = {
           caps.style.paddingBottom = Math.max(12, overlap + 12) + 'px';
         },
         answers(opts, title = '대답하기') {
-          panel.innerHTML = `<h4>${title}</h4>${opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join('')}${type === 'call' ? '<button class="o hg" data-hang>전화 끊기</button>' : ''}`;
+          panel.innerHTML = `<h4>${title}</h4>${U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join('')}${type === 'call' ? '<button class="o hg" data-hang>전화 끊기</button>' : ''}`;
           panel.classList.add('on'); A.vibrate(10); talk.lift(true);
           return new Promise(res => {
             panel.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { panel.classList.remove('on'); talk.lift(false); res(+b.dataset.i); });
@@ -937,7 +978,10 @@ VP.LINES = {
       };
       const end = el.querySelector('[data-end]'); if (end) end.onclick = () => this.hangup();
       const rp = el.querySelector('[data-replay]');
-      if (rp) rp.onclick = () => { const l = [...this.log].reverse().find(x => x.k === 'line'); if (l && !this.hung) { A.play(l.audio, { text: l.text, scene: l.scene }); } };
+      if (rp) rp.onclick = () => {
+        if (this._speaking) { U.toast('말이 끝나면 다시 들을 수 있어요'); return; }
+        const l = [...this.log].reverse().find(x => x.k === 'line'); if (l && !this.hung) { A.play(l.audio, { text: l.text, scene: l.scene }); }
+      };
       const spk = el.querySelector('[data-spk]');
       if (spk) spk.onclick = () => { VP.setS({ sound: !VP.S.sound }); spk.classList.toggle('on', VP.S.sound); if (!VP.S.sound) A.stopLine(); U.toast(VP.S.sound ? '소리를 켰어요' : '소리를 껐어요. 자막만 나와요'); };
       return talk;
@@ -950,7 +994,9 @@ VP.LINES = {
       this.log.push(entry); this.flag(o.flag);
       const p = A.play(L.aid, { text: L.t, scene: L.role.scene });
       if (this.talk) this.talk.bubble(L.t, '', p.ms);
-      await this.race(p.done); await this.wait(o.gap ?? 380);
+      this._speaking = true;
+      try { await this.race(p.done); } finally { this._speaking = false; }
+      await this.wait(o.gap ?? 380);
     }
     async choose(opts, o = {}) {
       this.check(); if (this.hung) throw new HangUp('user');
@@ -1007,7 +1053,7 @@ VP.LINES = {
     sms({ from, number, msgs, day = '오늘' }) {
       this.check();
       const body = msgs.map(m => `<div class="msg ${m.me ? 'me' : ''}">${m.html}<span class="tm">${m.time || '오후 2:14'}</span></div>`).join('');
-      const el = U.h(`<section class="white" data-bar="light">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${from}</div><button class="ib" aria-hidden="true">${ic.more}</button></div>
+      const el = U.h(`<section class="white" data-bar="light">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${from}</div>${U.pchip}</div>
         <div class="thread"><div class="day">${day}</div>${body}</div><div class="composer"><span>메시지 입력</span></div></section>`);
       U.show(el, 'push');
       msgs.forEach(m => !m.me && this.msgLog(from, m.html.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''), { flag: m.flag }));
@@ -1022,7 +1068,7 @@ VP.LINES = {
     /* ---------- 웹 페이지 ---------- */
     web({ url, html }) {
       this.check();
-      const el = U.h(`<section class="white">${this.pill()}<div class="urlbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="u">${ic.tune}<span>${url}</span></div></div><div class="web">${html}</div></section>`);
+      const el = U.h(`<section class="white">${this.pill()}<div class="urlbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="u">${ic.tune}<span>${url}</span></div>${U.pchip}</div><div class="web">${html}</div></section>`);
       U.show(el, 'push');
       this.note(`링크를 눌러 ${url} 를 열었어요`);
       return this.race(new Promise(res => {
@@ -1035,7 +1081,7 @@ VP.LINES = {
     /* ---------- 앱 설치 (스토어) ---------- */
     store({ name, dev, desc, rating = '4.3', count = '1천만+' }) {
       this.check();
-      const el = U.h(`<section class="white">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">앱 스토어</div></div>
+      const el = U.h(`<section class="white">${this.pill()}<div class="appbar"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">앱 스토어</div>${U.pchip}</div>
         <div class="store"><div class="hd"><div class="ico">${ic.shield}</div><div><h3>${name}</h3><div class="dev">${dev}</div></div></div>
         <div class="stats"><div><b>${rating}★</b>리뷰</div><div><b>${count}</b>다운로드</div><div><b>전체이용가</b>등급</div></div>
         <button class="inst" data-inst>설치</button><div class="bar" style="display:none"><i></i></div><div class="desc">${desc}</div></div></section>`);
@@ -1065,7 +1111,7 @@ VP.LINES = {
     bank({ to, amount, memo, from = '내 입출금 통장', account = '연습은행 110-***-482910', warn, shared = false }) {
       this.check();
       const el = U.h(`<section class="white bank">${shared ? '<div class="sharebar">화면 공유 중 · 퀵서포트 원격지원</div>' : ''}${this.pill()}
-        <div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="t" style="text-align:center;margin-right:48px">연습은행</div></div>
+        <div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.x}</button><div class="t" style="text-align:center">연습은행</div>${U.pchip}</div>
         <div class="scroll"><div class="who2"><div class="bav">${to[0]}</div><div class="to">${to} 님에게</div><div class="amt">${U.won(amount)}을<br>보낼까요?</div></div>
         <div class="kv2"><div><span>받는 계좌</span><b class="nw">${account}</b></div><div><span>받는 분에게 표시</span><b>${memo}</b></div><div><span>출금 계좌</span><b>${from}</b></div></div></div>
         <p class="fine">연습 화면이에요. 실제로 돈이 나가지 않아요.</p><button class="send" data-send>보내기</button></section>`);
@@ -1102,7 +1148,7 @@ VP.LINES = {
     chat({ name, initial, history = [] }) {
       this.check();
       const row = (m) => m.me ? `<div class="msg me">${U.nw(m.html)}<span class="tm">${m.time || ''}</span></div>` : `<div class="crow"><div class="chat-av">${initial}</div><div><div class="who">${name}</div><div class="msg">${U.nw(m.html)}<span class="tm">${m.time || ''}</span></div></div></div>`;
-      const el = U.h(`<section class="white chatbg"><div class="appbar" style="background:#E6EAEF"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${name}</div><button class="ib" data-callf aria-label="전화 걸기">${ic.phone.replace('<svg', '<svg fill="#333"')}</button></div>
+      const el = U.h(`<section class="white chatbg"><div class="appbar" style="background:#E6EAEF"><button class="ib" data-x aria-label="뒤로">${ic.back}</button><div class="t">${name}</div>${U.pchip}<button class="ib" data-callf aria-label="전화 걸기">${ic.phone.replace('<svg', '<svg fill="#333"')}</button></div>
         <div class="thread">${history.map(m => (m.day ? `<div class="day">${m.day}</div>` : '') + row(m)).join('')}</div><div class="reply" style="display:none"></div><div class="composer"><span>메시지 입력</span></div></section>`);
       U.show(el, 'push');
       const th = el.querySelector('.thread'), rp = el.querySelector('.reply'); const self = this;
@@ -1119,7 +1165,7 @@ VP.LINES = {
         },
         me(text) { th.appendChild(U.h(row({ me: true, html: text, time: '오후 3:03' }))); scroll(); self.log.push({ t: self.now(), k: 'me', text }); },
         choose(opts, title = '답장하기') {
-          rp.innerHTML = `<h4>${title}</h4>` + opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join(''); rp.style.display = '';
+          rp.innerHTML = `<h4>${title}</h4>` + U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join(''); rp.style.display = '';
           scroll();
           return self.race(new Promise(res => {
             rp.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { rp.style.display = 'none'; res(+b.dataset.i); });
@@ -1134,7 +1180,7 @@ VP.LINES = {
     /* ---------- 종이 안내문 / 카메라 ---------- */
     paper({ html, opts, title = '어떻게 할까요?' }) {
       this.check();
-      const el = U.h(`<section><div class="appbar"><button class="ib" data-x aria-label="그만하기">${ic.x}</button><div class="t">현관문</div></div><div class="door">${html}</div><div class="reply"><h4>${title}</h4>${opts.map((o, i) => `<button class="o" data-i="${i}">${o}</button>`).join('')}</div></section>`);
+      const el = U.h(`<section><div class="appbar"><button class="ib" data-x aria-label="그만하기">${ic.x}</button><div class="t">현관문</div>${U.pchip}</div><div class="door">${html}</div><div class="reply"><h4>${title}</h4>${U.shuffled(opts.length).map(i => `<button class="o" data-i="${i}">${opts[i]}</button>`).join('')}</div></section>`);
       U.show(el, U.top() && U.top().classList.contains('home') ? 'push' : 'fade');
       const cv = el.querySelector('canvas'); if (cv) U.fakeQR(cv);
       return this.race(new Promise(res => { el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => res(+b.dataset.i)); el.querySelector('[data-x]').onclick = () => this.askQuit(); }));
@@ -1168,7 +1214,8 @@ VP.LINES = {
 
   function showDetail(E, kind, o) {
     const sc = E.sc, v = Object.assign({}, VERDICT[kind], (sc.verdicts || {})[kind] || {}, o);
-    const hits = E.log.filter(l => l.flag && sc.flags && sc.flags[l.flag]);
+    const isHit = (l) => l.flag && sc.flags && sc.flags[l.flag];
+    const hits = E.log.map((l, i) => ({ l, i })).filter(x => isHit(x.l));
     const audioLines = E.log.filter(l => l.k === 'line' && A.buffer(l.audio));
     const recSec = audioLines.reduce((s, l) => s + A.duration(l.audio), 0);
     // 파형: 대사마다 길이에 비례한 막대, 끊을 수 있던 대사는 빨강
@@ -1176,27 +1223,34 @@ VP.LINES = {
     if (recSec > 0) {
       audioLines.forEach(l => {
         const n = Math.max(2, Math.round(N * A.duration(l.audio) / recSec)); const pk = A.peaks(l.audio, n) || [];
-        bars += pk.map(p => `<i class="${l.flag && sc.flags[l.flag] ? 'r' : ''}" style="height:${Math.max(8, Math.min(100, p * 140)).toFixed(0)}%"></i>`).join('');
+        bars += pk.map(p => '<i class="' + (isHit(l) ? 'r' : '') + '" style="height:' + Math.max(8, Math.min(100, p * 140)).toFixed(0) + '%"></i>').join('');
       });
     }
-    const rows = E.log.map((l, i) => {
-      const hit = l.flag && sc.flags && sc.flags[l.flag];
+    const who = (l) => l.k === 'line' ? l.name : l.k === 'msg' ? l.name + ' (메시지)' : l.k === 'me' ? '나' : '';
+    const row = (l, i, withWhy) => {
+      const hit = isHit(l);
       const cls = (l.k === 'me' ? 'me' : l.k === 'sys' ? 'sys' : '') + (hit ? ' hit' : '');
-      const who = l.k === 'line' ? l.name : l.k === 'msg' ? l.name + ' (메시지)' : l.k === 'me' ? '나' : '';
-      return `<button class="row ${cls}" data-i="${i}"${l.k === 'line' ? '' : ' tabindex="-1"'}><time>${l.k === 'sys' ? '' : U.mmss(l.t)}</time><span>${who ? `<span class="who3">${who}</span>` : ''}<span class="tx">${l.text}</span>${hit ? `<span class="why">${sc.flags[l.flag]}</span>` : ''}</span></button>`;
-    }).join('');
-    const nums = E.numbers.filter(Boolean).map(n => `<span class="nw">${n}</span>`).join(' · ');
-    const el = U.h(`<section class="detail"><div class="appbar"><button class="ib" data-x aria-label="닫기">${ic.back}</button><div class="t"></div></div>
-      <div class="scroll">
-        <div class="bav2" style="background:${sc.color}">${sc.initial}</div><h2>${sc.who}</h2><div class="nn">${nums}</div>
-        <div class="verdict"><div class="k ${v.cls}">${v.k}</div><h3>${v.t}</h3>${v.b ? `<p>${v.b}</p>` : ''}</div>
-        <div class="rec"><div class="rh"><span>${recSec ? '통화 녹음 · ' + U.mmss(recSec) : '기록'}</span>${hits.length ? `<em>${kind === 'safe' || kind === 'declined' ? '수상한 신호' : '끊을 수 있던 곳'} ${hits.length}</em>` : ''}</div>
-          ${bars ? `<div class="wave" aria-hidden="true">${bars}</div>` : ''}
-          <div class="tr">${rows}</div></div>
-        <div class="lesson"><h4>기억할 것</h4><p>${sc.lesson}</p><small>${sc.source}</small></div>
-        <div style="height:8px"></div>
-      </div>
-      <div class="bbar"><button data-list>목록으로</button><button class="pri" data-retry>다시 해보기</button></div></section>`);
+      const w = who(l);
+      return '<button class="row ' + cls + '" data-i="' + i + '"' + (l.k === 'line' ? '' : ' tabindex="-1"') + '><time>' + (l.k === 'sys' ? '' : U.mmss(l.t)) + '</time><span>' + (w ? '<span class="who3">' + w + '</span>' : '') + '<span class="tx">' + U.nw(l.text) + '</span>' + (hit && withWhy ? '<span class="why">' + sc.flags[l.flag] + '</span>' : '') + (l.k === 'line' ? '<span class="play">' + ic.speaker + '다시 듣기</span>' : '') + '</span></button>';
+    };
+    const label = kind === 'safe' || kind === 'declined' ? '수상한 신호' : '끊을 수 있던 곳';
+    const full = E.log.map((l, i) => row(l, i, true)).join('');
+    const keyRows = hits.map(x => row(x.l, x.i, true)).join('');
+    const nums = E.numbers.filter(Boolean).map(n => '<span class="nw">' + n + '</span>').join(' · ');
+    const next = VP.SCENARIOS.find(s => s.id !== sc.id && !VP.S.done[s.id]) || null;
+    const el = U.h('<section class="detail"><div class="appbar"><button class="ib" data-x aria-label="닫기">' + ic.back + '</button><div class="t"></div></div>'
+      + '<div class="scroll">'
+      + '<div class="bav2" style="background:' + sc.color + '">' + sc.initial + '</div><h2>' + sc.who + '</h2><div class="nn">' + nums + '</div>'
+      + '<div class="verdict"><div class="k ' + v.cls + '">' + v.k + '</div><h3>' + v.t + '</h3>' + (v.b ? '<p>' + v.b + '</p>' : '') + '</div>'
+      + '<div class="rec"><div class="rh"><span>' + (recSec ? '통화 녹음 · ' + U.mmss(recSec) : '기록') + '</span>' + (hits.length ? '<em>' + label + ' ' + hits.length + '</em>' : '') + '</div>'
+      + (bars ? '<div class="wave" aria-hidden="true">' + bars + '</div>' : '')
+      + (hits.length ? '<div class="tr key">' + keyRows + '</div><button class="morebtn" data-more aria-expanded="false">전체 기록 보기 · ' + E.log.length + '줄' + ic.chev + '</button><div class="tr full" hidden>' + full + '</div>' : '<div class="tr">' + full + '</div>')
+      + '</div>'
+      + '<div class="lesson"><h4>기억할 것</h4><p>' + sc.lesson + '</p><small>' + sc.source + '</small></div>'
+      + '<div class="group">' + (next ? '<button class="item press" data-next><div class="m"><b>다음 연습</b><span>' + next.title + '</span></div>' + ic.chev.replace('<svg', '<svg class="chev"') + '</button>' : '<div class="item"><div class="m"><b>10개 연습을 모두 끝냈어요</b><span>기억할 것 탭을 한 번 더 읽어 보세요</span></div></div>')
+      + '<button class="item press" data-share><div class="m"><b>가족에게 결과 보내기</b><span>문자나 메신저로 보낼 수 있어요</span></div>' + ic.chev.replace('<svg', '<svg class="chev"') + '</button></div>'
+      + '<div style="height:8px"></div></div>'
+      + '<div class="bbar"><button data-list>목록으로</button><button class="pri" data-retry>다시 해보기</button></div></section>');
     VP.ui.truncate(1);
     U.show(el, 'over');
     el.querySelectorAll('.tr .row').forEach(r => r.onclick = () => {
@@ -1204,15 +1258,20 @@ VP.LINES = {
       el.querySelectorAll('.row.playing').forEach(x => x.classList.remove('playing')); r.classList.add('playing');
       const p = A.play(l.audio, { text: l.text, scene: l.scene }); p.done.then(() => r.classList.remove('playing'));
     });
+    const mb = el.querySelector('[data-more]');
+    if (mb) mb.onclick = () => { const f = el.querySelector('.tr.full'); const open = f.hidden; f.hidden = !open; el.querySelector('.tr.key').hidden = open; mb.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.firstChild.textContent = open ? '중요한 곳만 보기' : '전체 기록 보기 · ' + E.log.length + '줄'; };
     el._onClose = () => { A.stopLine(); VP.app.refresh(); };
     el.querySelector('[data-x]').onclick = () => U.back();
     el.querySelector('[data-list]').onclick = () => U.back();
     el.querySelector('[data-retry]').onclick = () => { A.stopLine(); U.back(); setTimeout(() => VP.run(sc.id), 380); };
+    const nx = el.querySelector('[data-next]'); if (nx) nx.onclick = () => { A.stopLine(); U.back(); setTimeout(() => VP.app.openRow(next.id), 380); };
+    el.querySelector('[data-share]').onclick = () => VP.share({ title: '연습 전화', text: '[연습 전화] ' + sc.title + ' 연습: ' + v.k + '. ' + sc.lesson, url: VP.APP_URL });
   }
 
   // 실행기
   VP.run = async (id) => {
     const sc = VP.SCENARIOS.find(s => s.id === id); if (!sc) return;
+    if (VP.current && !VP.current.finished) return; // 두 번 눌러도 하나만 시작
     A.ctx(); // 사용자 터치 안에서 소리 장치 열기
     const ids = Object.keys(VP.LINES).filter(k => k.startsWith(id + '_')).map(k => VP.line(k).aid);
     A.preload(ids);
@@ -1269,7 +1328,8 @@ VP.LINES = {
     /* ===================== 1. 주민센터 ===================== */
     {
       id: 's1', kind: 'call', who: '주민센터라는 사람', list: '02-0148-2210', listSub: '유선전화', time: '15:12', initial: '주', color: '#6F8FAF', mins: 4,
-      desc: '누가 신분증을 들고 와서 서류를 떼려 했다는 친절한 전화예요. 2026년 11월 금융감독원이 경보를 낸 수법이에요.',
+      title: '주민센터 전화',
+      desc: '동네 주민센터 민원실이라며 걸려온 전화예요.',
       flags: {
         number: '상대가 알려준 번호예요. 이 번호로 걸면 같은 조직으로 연결돼요.',
         trap: '"주민센터 직통"이라며 준 번호도 그 사람 번호예요. 번호는 직접 찾아야 해요.',
@@ -1334,7 +1394,8 @@ VP.LINES = {
     /* ===================== 2. 카드 배송 ===================== */
     {
       id: 's2', kind: 'call', who: '카드 배송원이라는 사람', list: '010-0482-5521', listSub: '휴대전화', time: '13:40', initial: '카', color: '#B08A5A', mins: 5,
-      desc: '신청하지 않은 카드가 나왔다며 반송하려면 카드사로 전화하라는 연락이에요. 고액 피해자 가운데 60대 여성이 많았던 수법이에요.',
+      title: '카드 배송 전화',
+      desc: '카드 배송 기사라며 걸려온 전화예요.',
       flags: {
         number: '배송원이 알려준 "고객센터" 번호예요. 진짜 카드사 번호가 아니에요.',
         rush: '오늘 안 하면 발급된다며 서두르게 만들어요.',
@@ -1408,7 +1469,8 @@ VP.LINES = {
     /* ===================== 3. 법원 등기 ===================== */
     {
       id: 's3', kind: 'call', who: '법원이라는 곳', list: '02-0130-2214', listSub: '유선전화', time: '11:05', initial: '법', color: '#8D7BB5', mins: 5,
-      desc: '법원 등기가 반송됐다며 직접 받을지 링크로 열람할지 고르라는 전화예요. 링크를 열면 내 이름이 적힌 서류가 떠요.',
+      title: '법원 등기 전화',
+      desc: '법원에서 등기 우편 때문에 연락했다고 해요.',
       flags: {
         rush: '기일이 지나면 불이익이 있다며 링크 쪽으로 몰아요.',
         link: '문자로 링크를 보내요. 진짜 법원은 등기 반송을 전화로 링크 열람시키지 않아요.',
@@ -1480,7 +1542,8 @@ VP.LINES = {
     /* ===================== 4. 화면에 112 ===================== */
     {
       id: 's4', kind: 'call', who: '112로 뜬 전화', list: '112', listSub: '휴대전화', time: '09:20', initial: '1', color: '#7A7A7A', mins: 4,
-      desc: '화면에 분명 112가 떠요. 의심돼서 1332에 직접 걸어도 같은 사람들이 받아요. 휴대폰에 악성 앱이 깔려 있을 때 일어나는 일이에요.',
+      title: '112에서 온 전화',
+      desc: '화면에 112가 뜬 전화가 와요.',
       flags: {
         oldapp: '문자 링크로 깐 앱이 휴대폰을 조작하고 있었어요.',
         spoof: '악성 앱이 깔리면 걸려오는 번호도 112처럼 보이게 바꿀 수 있어요.',
@@ -1533,7 +1596,8 @@ VP.LINES = {
     /* ===================== 5. 아들 목소리 ===================== */
     {
       id: 's5', kind: 'call', who: '아들', list: '아들', listSub: '휴대전화', time: '어제', initial: '아', color: '#5E9C76', mins: 3,
-      desc: '저장된 아들 번호로, 아들 목소리가 울면서 사고가 났다고 해요. 요즘은 짧은 영상 속 목소리로도 이런 목소리를 만들어요.',
+      title: '아들의 전화',
+      desc: '아들에게서 전화가 와요.',
       flags: {
         voice: '번호도 목소리도 아들 같았지만, AI로 만든 목소리일 수 있어요.',
         rush: '"지금 보내라", "끊으면 안 된다"는 확인할 틈을 없애려는 말이에요.',
@@ -1573,7 +1637,8 @@ VP.LINES = {
     /* ===================== 6. 정보 유출 보상 대출 ===================== */
     {
       id: 's6', kind: 'sms', who: '금리우대 상담센터라는 곳', list: '02-0131-7700', listSub: '[한결카드] 개인정보 유출 피해고객 안내', time: '10:02', initial: '한', color: '#A06A6A', mins: 3,
-      desc: '정보 유출 피해고객에게 특별 금리를 준다는 문자예요. 전화하면 내 소득과 대출까지 정확히 알고 있어요.',
+      title: '카드사 문자',
+      desc: '카드사에서 문자가 한 통 왔어요.',
       flags: {
         bait: '"유출 피해 보상"을 미끼로 한 대출 문자예요.',
         dialed: '문자에 적힌 번호로 걸었어요. 카드사 대표번호가 아니에요.',
@@ -1606,7 +1671,8 @@ VP.LINES = {
     /* ===================== 7. 승인됐다는 대출 앱 ===================== */
     {
       id: 's7', kind: 'call', who: '저축은행이라는 곳', list: '02-0132-1588', listSub: '유선전화', time: '어제', initial: '새', color: '#4F8E86', mins: 4,
-      desc: '저금리로 바꿔 준다며 문자 링크로 앱을 깔게 해요. 앱에는 "승인 완료"가 뜨고, 기존 대출을 담당자 계좌로 갚으라고 해요.',
+      title: '저축은행 전화',
+      desc: '저축은행 대출상담팀이라며 전화가 와요.',
       flags: {
         app: '문자 링크로 앱을 설치하게 해요.',
         sideload: '스토어에 없는 "전용 앱"은 설치하면 안 돼요.',
@@ -1646,8 +1712,9 @@ VP.LINES = {
 
     /* ===================== 8. 은행 창구 ===================== */
     {
-      id: 's8', kind: 'call', who: '검사라는 사람', list: '검사라는 사람', listSub: '02-0130-5000 · 통화 중', time: '어제', initial: '검', color: '#5A6C8A', mins: 3,
-      desc: '사기범의 말을 믿고 예금을 깨러 은행에 온 장면이에요. 창구 직원이 이유를 물어요. 사기범은 미리 핑계를 정해 줬어요.',
+      id: 's8', kind: 'call', who: '검사라는 사람', list: '02-0130-5000', listSub: '유선전화 · 통화 중', time: '어제', initial: '검', color: '#5A6C8A', mins: 3,
+      title: '은행 창구',
+      desc: '예금을 찾으러 은행 창구에 온 장면이에요.',
       flags: {
         coach: '은행에서 할 핑계를 정해 주는 건 사기범이에요.',
         lie: '사기범이 정해 준 핑계예요. 직원이 물을 때가 멈출 기회예요.',
@@ -1660,7 +1727,7 @@ VP.LINES = {
       verdicts: { lost: { t: '현금 3천만 원을 찾았어요', b: '이다음엔 "수사관"이 집 앞으로 돈을 받으러 와요. 은행 직원의 질문이 마지막 기회였어요.' } },
       async run(E) {
         await E.prologue({ kicker: '이틀째 통화 중', title: '검사라는 사람의 말을 믿고,<br>정기예금을 깨러 은행에 왔어요.', text: '통화는 끊지 않은 채예요.' });
-        E.callStart({ name: '검사라는 사람', number: '02-0130-5000' });
+        E.callStart({ name: '02-0130-5000', number: '02-0130-5000' });
         if (E.call) E.call.start = Date.now() - 47 * 60 * 1000;
         await E.wait(500);
         await E.say('s8_01', { flag: 'coach' });
@@ -1683,7 +1750,8 @@ VP.LINES = {
     /* ===================== 9. 친구의 메신저 ===================== */
     {
       id: 's9', kind: 'chat', who: '박영자', list: '박영자', listSub: '메신저 · 바빠?', time: '어제', initial: '영', color: '#C7B39A', mins: 2,
-      desc: '오래 알던 친구의 메신저 계정이에요. 예전 대화도 그대로 있어요. 잠깐 30만 원만 보내 달래요.',
+      title: '친구의 메신저',
+      desc: '오래 알던 친구에게서 메신저가 와요.',
       flags: {
         ask: '메신저로 갑자기 돈을 부탁해요.',
         name: '받는 사람 이름이 친구가 아니에요.',
@@ -1734,7 +1802,8 @@ VP.LINES = {
     /* ===================== 10. 우편함 QR ===================== */
     {
       id: 's10', kind: 'paper', who: '현관문 안내 스티커', list: '현관문 안내 스티커', listSub: '택배 방문 안내 · QR코드', time: '어제', initial: 'QR', color: '#8A8A8E', mins: 2,
-      desc: '현관문에 붙은 택배 방문 안내 스티커예요. QR을 찍으면 재배송을 신청할 수 있대요. 종이라서 덜 의심하게 돼요.',
+      title: '현관문 스티커',
+      desc: '현관문에 택배 안내 스티커가 붙어 있어요.',
       flags: {
         qr: 'QR도 링크와 같아요. 찍기 전엔 어디로 연결될지 몰라요.',
         site: '택배사 주소가 아닌 처음 보는 주소예요.',
@@ -1783,6 +1852,25 @@ VP.LINES = {
   VP.saveResult = (id, r) => { const d = Object.assign({}, VP.S.done); d[id] = r; VP.setS({ done: d }); };
   function applyScale() { document.documentElement.style.setProperty('--scale', VP.S.scale); }
   applyScale();
+
+  VP.APP_URL = 'https://busantree.github.io/voicephishing-practice/';
+  // 공유: 휴대폰 공유 창(문자·카톡) → 안 되면 복사
+  VP.share = async ({ title, text, url }) => {
+    try { if (navigator.share) { await navigator.share({ title, text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const all = text + (url ? '\n' + url : '');
+    try { await navigator.clipboard.writeText(all); U.toast('복사했어요. 문자나 메신저에 붙여 넣으세요'); }
+    catch (e) { U.dialog({ title: '이 글을 복사해서 보내세요', body: U.esc(all).replace(/\n/g, '<br>'), buttons: ['닫기'] }); }
+  };
+  // 홈 화면에 아이콘 추가 (안드로이드 크롬은 바로, 아이폰은 방법 안내)
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  async function install() {
+    if (standalone()) { U.toast('이미 홈 화면에서 열고 계세요'); return; }
+    if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; return; }
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    U.dialog({ title: '홈 화면에 아이콘 만들기', body: ios ? '아래쪽 가운데 <b>공유 버튼</b>(네모에 위 화살표)을 누른 뒤 <b>홈 화면에 추가</b>를 누르세요.' : '크롬 오른쪽 위 <b>점 세 개(⋮)</b>를 누른 뒤 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요. 삼성 인터넷은 아래쪽 메뉴(≡)에서 <b>현재 페이지 추가 → 홈 화면</b>이에요.', buttons: ['알겠어요'] });
+  }
 
   const seg = (key, opts) => `<div class="seg" data-seg="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(VP.S[key]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const sw = (key) => `<div class="sw ${VP.S[key] ? 'on' : ''}" data-sw="${key}" role="switch" aria-checked="${!!VP.S[key]}"><i></i></div>`;
@@ -1835,7 +1923,8 @@ VP.LINES = {
   }
   function callsPane() {
     const all = VP.SCENARIOS; const todo = all.filter(s => !VP.S.done[s.id]); const done = all.filter(s => VP.S.done[s.id]);
-    return `<div class="bigtitle"><div>받을 전화<small>${done.length ? `10개 중 ${done.length}개 끝냈어요` : '눌러서 하나씩 받아보세요'}</small></div></div>
+    const sub = done.length === all.length ? '10개 모두 끝냈어요. 언제든 다시 해보세요' : done.length ? `10개 중 ${done.length}개 끝냈어요` : '눌러서 하나씩 받아보세요';
+    return `<div class="bigtitle"><div>받을 전화<small>${sub}</small></div></div>
       <div class="recents">${todo.length ? `<div class="gl">새 연습 ${todo.length}</div>${todo.map(row).join('')}` : ''}${done.length ? `<div class="gl">끝낸 연습</div>${done.map(row).join('')}` : ''}<div style="height:16px"></div></div>`;
   }
   function rulesPane() {
@@ -1850,12 +1939,22 @@ VP.LINES = {
     return `<div class="bigtitle"><div>기억할 것<small>모든 연습이 이 다섯 가지로 모여요</small></div></div>
       <div class="group">${R.map(([b, s]) => `<div class="rule"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
       <div class="gtitle">이미 돈을 보냈거나 의심될 때</div>
-      <div class="group sos">${tel('112', '경찰', '지급정지 요청')}${tel('1394', '보이스피싱 통합대응단', '24시간 상담')}${tel('1332', '금융감독원', '')}</div>
-      <p class="note">이 세 번호는 실제로 전화가 걸려요. 휴대폰이 이상하면 다른 전화로 거세요.</p><div style="height:12px"></div>`;
+      <div class="group sos">${tel('112', '경찰', '지급정지 요청')}${tel('1394', '보이스피싱 통합대응단', '24시간 상담')}${tel('1332', '금융감독원', '')}<div class="item"><div class="m"><b style="font-size:1.02rem">돈을 보낸 은행 고객센터</b><span>여기에도 바로 지급정지를 요청하세요. 번호는 통장이나 카드 뒷면에 있어요</span></div></div></div>
+      <p class="note">위 세 번호는 실제로 전화가 걸려요. 휴대폰이 이상하면 다른 전화로 거세요.</p>
+      <div class="gtitle">미리 막아 두기</div>
+      <div class="group">
+        <div class="rule"><b>금융거래 안심차단</b><span>내 이름으로 대출·카드 발급, 비대면 계좌 개설이 되지 않게 미리 막아 둬요. 거래하는 은행 창구나 은행 앱에서 신청해요.</span></div>
+        <div class="rule"><b>휴대폰 가입제한</b><span>남이 내 이름으로 휴대폰을 새로 개통하지 못하게 막아요. 이미 쓰고 계신 분은 엠세이퍼(msafer.or.kr)나 통신사 직영점에서 신청해요. 상담 1670-1382.</span></div>
+        <div class="rule"><b>갤럭시 '보이스피싱 의심 전화 알림'</b><span>모르는 번호와 통화할 때 의심되면 소리와 진동으로 알려 줘요. One UI 8.0 이상이면 기본으로 켜져 있고, 전화 앱 설정에서 확인할 수 있어요.</span></div>
+      </div><div style="height:12px"></div>`;
   }
   function setPane() {
     return `<div class="bigtitle"><div>설정</div></div>
       <div class="group"><div class="item"><div class="m"><b>글씨 크기</b></div>${seg('scale', sizeOpts)}</div></div>
+      <div class="group">
+        <button class="item press" data-install><div class="m"><b>홈 화면에 아이콘 만들기</b><span>앱처럼 바로 열 수 있어요</span></div>${ic.chev.replace('<svg', '<svg class="chev"')}</button>
+        <button class="item press" data-shareapp><div class="m"><b>가족에게 이 앱 보내기</b><span>부모님께 링크를 보내 드리세요</span></div>${ic.chev.replace('<svg', '<svg class="chev"')}</button>
+      </div>
       <div class="group">
         <div class="item press"><div class="m"><b>대사 소리</b><span>끄면 자막만 나와요</span></div>${sw('sound')}</div>
         <div class="item press"><div class="m"><b>전화 음질 효과</b><span>실제 통화처럼 들리게 해요</span></div>${sw('phonefx')}</div>
@@ -1867,7 +1966,7 @@ VP.LINES = {
       </div>
       <div class="group"><button class="item press" data-reset><div class="m"><b style="color:var(--red)">연습 기록 지우기</b></div></button></div>
       <div class="gtitle">만든 근거</div>
-      <div class="group"><div class="rule"><span>금융위원회·금융감독원 보이스피싱 피해예방 10계명 (2026.2.10)<br>금융감독원 소비자경보 2026-26호 (2026.10.6), 2026-28호 (2026.11.13)<br>경찰청 전기통신금융사기 통합대응단 보도자료 (2025.5.28)<br>연합뉴스 (2026.7.21) · 서울신문 (2026.11.30) · KBS (2026.4.15) · 공감신문 (2026.11.11) · 이데일리 (2026.9.24) · KB캐피탈 (2026.3.23)</span></div></div>
+      <div class="group"><div class="rule"><span>금융위원회·금융감독원 보이스피싱 피해예방 10계명 (2026.2.10)<br>금융감독원 소비자경보 2026-26호 (2026.10.6), 2026-28호 (2026.11.13)<br>경찰청 전기통신금융사기 통합대응단 보도자료 (2025.5.28)<br>금융감독원 보이스피싱지킴이 (안심차단 서비스 안내)<br>명의도용방지서비스 엠세이퍼 공지 (2026.11.12) · 과학기술정보통신부 정책브리핑 (2026.2.12)<br>연합뉴스 (2026.7.21) · 서울신문 (2026.11.30) · KBS (2026.4.15) · 공감신문 (2026.11.11) · 이데일리 (2026.9.24) · KB캐피탈 (2026.3.23)</span></div></div>
       <p class="note">대사 음성: AI 음성(ElevenLabs). 앱 속 전화번호·계좌·회사 이름은 모두 연습용 가짜예요.</p><div style="height:12px"></div>`;
   }
   function render() {
@@ -1882,6 +1981,8 @@ VP.LINES = {
       if (open) { c.classList.add('open'); c.setAttribute('aria-expanded', 'true'); const ex = c.nextElementSibling; setTimeout(() => ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); }
     });
     sc.querySelectorAll('[data-run]').forEach(b => b.onclick = (e) => { e.stopPropagation(); VP.audio.ctx(); VP.run(b.dataset.run); });
+    const inb = sc.querySelector('[data-install]'); if (inb) inb.onclick = install;
+    const shb = sc.querySelector('[data-shareapp]'); if (shb) shb.onclick = () => VP.share({ title: '연습 전화', text: '진짜 같은 보이스피싱 전화를 미리 받아보는 연습 앱이에요. 실제로 전화가 걸리거나 돈이 나가지 않아요.', url: VP.APP_URL });
     const rs = sc.querySelector('[data-reset]');
     if (rs) rs.onclick = async () => { const i = await U.dialog({ title: '연습 기록을 지울까요?', body: '끝낸 연습 표시가 모두 사라져요.', buttons: ['취소', '지우기'], danger: 1 }); if (i === 1) { VP.setS({ done: {} }); U.toast('기록을 지웠어요'); } };
     if (y && tab === 'calls') sc.scrollTop = y;
@@ -1900,7 +2001,14 @@ VP.LINES = {
     }
     U.truncate(1); homeEl.style.visibility = ''; render();
   }
-  VP.app = { home: () => home(false), refresh: () => homeEl && render() };
+  // 목록에서 한 줄을 펼쳐 보여 주기 (복기 화면의 '다음 연습')
+  function openRow(id) {
+    tab = 'calls'; home(false);
+    const c = homeEl.querySelector(`.cl[data-id="${id}"]`); if (!c) return;
+    c.classList.add('open'); c.setAttribute('aria-expanded', 'true');
+    setTimeout(() => c.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+  }
+  VP.app = { home: () => home(false), refresh: () => homeEl && render(), openRow };
 
   // 시작
   if (VP.S.onboarded) home(true); else onboarding();
